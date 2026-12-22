@@ -6,7 +6,8 @@
   <title>2026 FAMILY AWARDS — Broadcast Motion Ceremony</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Noto+Serif+KR:wght@300;400;600;700;900&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Gowun+Batang:wght@400;700&family=Hahmlet:wght@400;600;700;800;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <style>
@@ -27,10 +28,11 @@
       --text-dim: #7d705c;
       --line-gold: rgba(214, 170, 82, 0.28);
       --line-gold-hi: rgba(247, 227, 156, 0.7);
-      --font-display: 'Cinzel', 'Noto Serif KR', 'Batang', Georgia, serif;
-      --font-script: 'Cormorant Garamond', 'Noto Serif KR', Georgia, serif;
-      --font-serif-kr: 'Noto Serif KR', 'Batang', Georgia, serif;
-      --font-sans: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+      --font-display: 'Cinzel', 'Hahmlet', 'Noto Serif KR', Georgia, serif;
+      --font-script: 'Cormorant Garamond', 'Gowun Batang', Georgia, serif;
+      --font-title-kr: 'Hahmlet', 'Noto Serif KR', 'Gowun Batang', serif;
+      --font-serif-kr: 'Gowun Batang', 'Noto Serif KR', serif;
+      --font-sans: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', system-ui, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -593,7 +595,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 58px 46px 76px;
+      padding: 46px 38px 54px;
       overflow: hidden;
     }
 
@@ -601,7 +603,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      max-width: 1280px;
+      max-width: 1540px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -725,7 +727,7 @@
       padding-left: clamp(12px, 5vw, 72px);
     }
     .hero3d-title-col {
-      max-width: min(560px, 52vw);
+      max-width: min(720px, 56vw);
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -739,17 +741,17 @@
     .hero3d-sub-line {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       font-family: var(--font-script);
-      font-size: clamp(15px, 1.8vw, 22px);
-      letter-spacing: 0.14em;
+      font-size: clamp(19px, 2.2vw, 28px);
+      letter-spacing: 0.16em;
       color: #f6eccc;
-      margin-bottom: 6px;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+      margin-bottom: 8px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
     }
     .hero3d-sub-line::before, .hero3d-sub-line::after {
       content: '';
-      width: clamp(28px, 4vw, 56px);
+      width: clamp(34px, 4.5vw, 68px);
       height: 1px;
       background: linear-gradient(90deg, transparent, #e2bd73);
     }
@@ -758,17 +760,17 @@
     }
     .hero3d-main {
       font-family: var(--font-display);
-      font-size: clamp(34px, 5.2vw, 74px);
+      font-size: clamp(46px, 6.4vw, 94px);
       font-weight: 700;
       letter-spacing: 0.14em;
-      line-height: 1.06;
-      filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.92));
+      line-height: 1.05;
+      filter: drop-shadow(0 10px 32px rgba(0, 0, 0, 0.94));
     }
     .hero3d-underline {
       position: relative;
-      width: min(440px, 44vw);
+      width: min(560px, 48vw);
       height: 1.5px;
-      margin: 12px auto 22px;
+      margin: 16px auto 26px;
       background: linear-gradient(90deg, transparent, #b4814e 18%, #f6eccc 50%, #b4814e 82%, transparent);
     }
     .hero3d-underline::after {
@@ -776,8 +778,8 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 96px;
-      height: 22px;
+      width: 118px;
+      height: 24px;
       transform: translate(-50%, -50%);
       background: radial-gradient(ellipse at center, #ffffff 0%, rgba(246, 236, 204, 0.72) 32%, rgba(226, 189, 115, 0.25) 60%, transparent 80%);
       animation: flareBreath 2.6s ease-in-out infinite alternate;
@@ -788,11 +790,11 @@
     }
     .hero3d-kr {
       font-family: var(--font-serif-kr);
-      font-size: clamp(14px, 1.55vw, 19px);
+      font-size: clamp(19px, 2.05vw, 27px);
       color: #f6eccc;
-      line-height: 1.85;
-      letter-spacing: 0.05em;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+      line-height: 1.8;
+      letter-spacing: 0.03em;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.96);
     }
 
     @media (max-width: 820px) {
@@ -830,8 +832,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(28px, 5vw, 72px);
-      margin: 22px auto 26px;
+      gap: clamp(38px, 6vw, 96px);
+      margin: 14px auto 18px;
       flex-wrap: wrap;
     }
 
@@ -849,23 +851,23 @@
 
     .diamond-frame {
       position: relative;
-      width: clamp(150px, 19vw, 225px);
-      height: clamp(150px, 19vw, 225px);
+      width: clamp(200px, 25vmin, 310px);
+      height: clamp(200px, 25vmin, 310px);
       transform: rotate(45deg);
-      border: 2px solid var(--gold-hi);
+      border: 2.5px solid var(--gold-hi);
       box-shadow:
-        0 0 0 6px rgba(214, 170, 82, 0.14),
-        0 20px 54px rgba(0, 0, 0, 0.75),
-        0 0 36px rgba(247, 227, 156, 0.25);
+        0 0 0 8px rgba(214, 170, 82, 0.16),
+        0 24px 64px rgba(0, 0, 0, 0.8),
+        0 0 44px rgba(247, 227, 156, 0.28);
       overflow: hidden;
       cursor: zoom-in;
       background: radial-gradient(circle at center, #2a1808, #0d0703);
-      margin: 34px;
+      margin: 48px 52px;
       transition: transform 0.35s ease, box-shadow 0.35s ease;
     }
     .diamond-frame:hover {
       transform: rotate(45deg) scale(1.06);
-      box-shadow: 0 0 0 8px rgba(247, 227, 156, 0.25), 0 24px 60px rgba(0,0,0,0.85), 0 0 50px rgba(247, 227, 156, 0.48);
+      box-shadow: 0 0 0 10px rgba(247, 227, 156, 0.28), 0 28px 68px rgba(0,0,0,0.88), 0 0 58px rgba(247, 227, 156, 0.52);
     }
     .diamond-frame .inner-img {
       position: absolute;
@@ -886,25 +888,25 @@
       justify-content: center;
       color: var(--gold-hi);
       font-family: var(--font-display);
-      font-size: 13px;
-      letter-spacing: 0.2em;
+      font-size: 16px;
+      letter-spacing: 0.22em;
       padding: 20px;
     }
     .diamond-caption {
-      font-family: var(--font-serif-kr);
-      font-size: 14px;
-      font-weight: 600;
+      font-family: var(--font-title-kr);
+      font-size: clamp(17px, 1.65vw, 22px);
+      font-weight: 700;
       color: var(--champagne);
-      letter-spacing: 0.04em;
-      margin-top: 6px;
+      letter-spacing: -0.01em;
+      margin-top: 8px;
     }
     .diamond-sub {
       font-family: var(--font-display);
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: 0.28em;
       color: var(--gold-mid);
       text-transform: uppercase;
-      margin-top: 3px;
+      margin-top: 5px;
     }
 
     /* Photogenic 4-Diamond Staggered Cluster (Pin 3 35.5s!) */
@@ -913,14 +915,14 @@
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
-      margin: 10px auto 16px;
-      max-width: 1080px;
+      gap: 16px;
+      margin: 8px auto 12px;
+      max-width: 1460px;
     }
     .diamond-cluster .diamond-frame {
-      width: clamp(130px, 15.5vw, 188px);
-      height: clamp(130px, 15.5vw, 188px);
-      margin: 28px 26px;
+      width: clamp(175px, 21.5vmin, 258px);
+      height: clamp(175px, 21.5vmin, 258px);
+      margin: 40px 38px;
     }
 
     /* ===== PIN 2 (100.5s): TWO-SCREEN DIAGONAL CINEMA SPLIT (금쪽이상) ===== */
@@ -928,13 +930,13 @@
       position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      width: min(1060px, 92vw);
-      height: clamp(290px, 44vh, 410px);
+      width: min(1380px, 94vw);
+      height: clamp(360px, 53vh, 550px);
       margin: 18px auto 20px;
-      border: 1px solid var(--line-gold-hi);
+      border: 1.5px solid var(--line-gold-hi);
       background: #0a0704;
       overflow: hidden;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 42px rgba(214, 170, 82, 0.16);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.88), 0 0 48px rgba(214, 170, 82, 0.18);
     }
     .split-pane {
       position: relative;
@@ -943,11 +945,11 @@
       flex-direction: column;
       justify-content: flex-end;
       text-align: left;
-      padding: 26px 28px;
+      padding: 34px 38px;
       cursor: pointer;
     }
     .split-pane.left {
-      border-right: 1px solid var(--line-gold-hi);
+      border-right: 1.5px solid var(--line-gold-hi);
       background: linear-gradient(135deg, #1b1209 0%, #090604 100%);
     }
     .split-pane.right {
@@ -959,18 +961,18 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.62;
+      opacity: 0.72;
       transition: transform 0.8s ease, opacity 0.4s ease;
     }
     .split-pane:hover .bg-photo {
       transform: scale(1.06);
-      opacity: 0.78;
+      opacity: 0.86;
     }
     .split-pane::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(8, 5, 2, 0.18) 0%, rgba(8, 5, 2, 0.55) 52%, rgba(7, 5, 3, 0.94) 100%);
+      background: linear-gradient(180deg, rgba(8, 5, 2, 0.12) 0%, rgba(8, 5, 2, 0.48) 56%, rgba(7, 5, 3, 0.94) 100%);
       pointer-events: none;
     }
     .split-content {
@@ -979,24 +981,26 @@
     }
     .split-code {
       font-family: var(--font-display);
-      font-size: 11px;
-      letter-spacing: 0.32em;
+      font-size: 13px;
+      letter-spacing: 0.34em;
       color: var(--gold-hi);
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .split-title {
-      font-family: var(--font-serif-kr);
-      font-size: clamp(20px, 2.3vw, 28px);
-      font-weight: 700;
+      font-family: var(--font-title-kr);
+      font-size: clamp(28px, 3.1vw, 44px);
+      font-weight: 800;
       color: #fff;
-      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
     }
     .split-desc {
-      font-size: 13px;
-      color: var(--text-sub);
-      line-height: 1.6;
-      max-width: 390px;
+      font-size: clamp(16px, 1.45vw, 20px);
+      color: var(--text-main);
+      line-height: 1.65;
+      max-width: 520px;
+      font-weight: 400;
     }
 
     .split-center-emblem {
@@ -1005,79 +1009,80 @@
       top: 50%;
       transform: translate(-50%, -50%);
       z-index: 5;
-      padding: 10px 18px;
-      background: rgba(7, 5, 3, 0.92);
-      border: 1px solid var(--gold-hi);
+      padding: 12px 22px;
+      background: rgba(7, 5, 3, 0.94);
+      border: 1.5px solid var(--gold-hi);
       font-family: var(--font-display);
-      font-size: 11px;
-      letter-spacing: 0.3em;
+      font-size: 13px;
+      letter-spacing: 0.32em;
       color: var(--gold-hi);
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 0 36px rgba(0, 0, 0, 0.92);
       pointer-events: none;
     }
 
     /* ===== INSTAGRAM DM BOMB — BROADCAST TELEMETRY STYLE ===== */
     .dm-broadcast {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
-      width: min(1040px, 92vw);
-      margin: 18px auto 18px;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 34px;
+      width: min(1380px, 94vw);
+      margin: 20px auto 20px;
       align-items: center;
     }
     .dm-ticker-panel {
       border: 1px solid var(--line-gold);
       background: linear-gradient(180deg, rgba(18, 13, 8, 0.9), rgba(8, 6, 4, 0.95));
-      padding: 20px 22px;
+      padding: 26px 30px;
       text-align: left;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.8);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.82);
     }
     .dm-ticker-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid rgba(214, 170, 82, 0.22);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(214, 170, 82, 0.25);
     }
     .dm-ticker-top .k {
       font-family: var(--font-display);
-      font-size: 11px;
+      font-size: 13px;
       letter-spacing: 0.28em;
       color: var(--gold-hi);
     }
     .dm-counter {
       font-family: var(--font-display);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.14em;
       color: #140c03;
       background: linear-gradient(90deg, var(--gold-hi), var(--gold-mid));
-      padding: 4px 12px;
+      padding: 6px 16px;
     }
     .dm-line {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      margin-bottom: 7px;
-      border-left: 2px solid var(--gold-mid);
-      background: rgba(247, 227, 156, 0.04);
-      font-size: 13px;
+      gap: 16px;
+      padding: 14px 18px;
+      margin-bottom: 9px;
+      border-left: 3px solid var(--gold-mid);
+      background: rgba(247, 227, 156, 0.05);
+      font-size: clamp(16px, 1.5vw, 21px);
+      font-weight: 500;
       opacity: 0;
       transform: translateX(-18px);
       animation: dmSlideIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .dm-line.hot {
       border-left-color: var(--champagne);
-      background: linear-gradient(90deg, rgba(214, 170, 82, 0.18), rgba(214, 170, 82, 0.03));
+      background: linear-gradient(90deg, rgba(214, 170, 82, 0.2), rgba(214, 170, 82, 0.04));
       color: var(--champagne);
-      font-weight: 600;
+      font-weight: 700;
     }
     .dm-line .tm {
       font-family: var(--font-display);
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: 0.14em;
       color: var(--gold-mid);
       flex-shrink: 0;
@@ -1165,25 +1170,25 @@
     }
 
     .citation-strip {
-      max-width: 820px;
+      max-width: 1140px;
       margin: 14px auto 0;
-      padding: 16px 26px;
-      border-top: 1px solid rgba(214, 170, 82, 0.32);
-      border-bottom: 1px solid rgba(214, 170, 82, 0.32);
-      background: linear-gradient(90deg, transparent, rgba(12, 8, 4, 0.82) 18%, rgba(12, 8, 4, 0.82) 82%, transparent);
+      padding: 18px 34px;
+      border-top: 1px solid rgba(214, 170, 82, 0.35);
+      border-bottom: 1px solid rgba(214, 170, 82, 0.35);
+      background: linear-gradient(90deg, transparent, rgba(12, 8, 4, 0.84) 16%, rgba(12, 8, 4, 0.84) 84%, transparent);
     }
     .citation-strip .c-kicker {
       font-family: var(--font-display);
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: 0.34em;
       color: var(--gold-mid);
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       text-transform: uppercase;
     }
     .citation-strip .c-body {
       font-family: var(--font-serif-kr);
-      font-size: clamp(14px, 1.65vw, 18px);
-      line-height: 1.75;
+      font-size: clamp(18px, 1.85vw, 24px);
+      line-height: 1.72;
       color: var(--text-main);
       word-break: keep-all;
     }
@@ -1192,61 +1197,62 @@
     .medallion-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      width: min(980px, 92vw);
-      margin: 24px auto;
+      gap: 22px;
+      width: min(1300px, 94vw);
+      margin: 28px auto;
     }
     .medallion {
-      padding: 22px 14px;
-      border-top: 1px solid var(--line-gold-hi);
+      padding: 30px 18px;
+      border-top: 1.5px solid var(--line-gold-hi);
       border-bottom: 1px solid var(--line-gold);
-      background: linear-gradient(180deg, rgba(214, 170, 82, 0.1), rgba(10, 7, 4, 0.75));
+      background: linear-gradient(180deg, rgba(214, 170, 82, 0.12), rgba(10, 7, 4, 0.8));
       animation: fadeUpSlow 0.85s cubic-bezier(0.16, 1, 0.3, 1) backwards;
     }
     .medallion .m-no {
       font-family: var(--font-display);
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: 0.3em;
       color: var(--gold-mid);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .medallion .m-name {
-      font-family: var(--font-serif-kr);
-      font-size: 15px;
+      font-family: var(--font-title-kr);
+      font-size: clamp(18px, 1.85vw, 25px);
       font-weight: 700;
       color: var(--champagne);
-      margin-top: 10px;
+      margin-top: 12px;
+      letter-spacing: -0.02em;
     }
     .medallion .m-sub {
-      font-size: 11px;
-      color: var(--text-dim);
-      margin-top: 4px;
+      font-size: 14px;
+      color: var(--text-sub);
+      margin-top: 6px;
     }
 
     /* Pin 3 (81s): 2-Column Broadcast Credits */
     .credits-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px 28px;
-      width: min(680px, 90vw);
-      margin: 22px auto 26px;
-      padding: 18px 0;
-      border-top: 1px solid rgba(247, 227, 156, 0.25);
-      border-bottom: 1px solid rgba(247, 227, 156, 0.25);
+      gap: 16px 36px;
+      width: min(920px, 92vw);
+      margin: 24px auto 28px;
+      padding: 24px 0;
+      border-top: 1px solid rgba(247, 227, 156, 0.28);
+      border-bottom: 1px solid rgba(247, 227, 156, 0.28);
     }
     .cr-role {
       text-align: right;
       font-family: var(--font-display);
-      font-size: 12px;
-      letter-spacing: 0.2em;
+      font-size: 15px;
+      letter-spacing: 0.22em;
       color: var(--gold-mid);
       text-transform: uppercase;
       align-self: center;
     }
     .cr-name {
       text-align: left;
-      font-family: var(--font-serif-kr);
-      font-size: 16px;
+      font-family: var(--font-title-kr);
+      font-size: clamp(19px, 1.8vw, 24px);
       font-weight: 700;
       color: var(--champagne);
       align-self: center;
@@ -1256,13 +1262,13 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin: 14px auto 24px;
+      gap: 14px;
+      margin: 16px auto 20px;
     }
     .memory-tile {
-      width: 66px;
-      height: 66px;
-      border: 1px solid var(--gold-hi);
+      width: 92px;
+      height: 92px;
+      border: 1.5px solid var(--gold-hi);
       object-fit: cover;
       cursor: zoom-in;
       transition: transform 0.25s ease;
@@ -3500,9 +3506,9 @@
               <div class="laurel-wrap mg-fade-up">
                 ${SVG_LAUREL}
                 <div style="max-width:460px;">
-                  <div style="font-family:var(--font-serif-kr);font-size:clamp(30px,4.6vw,54px);font-weight:700;letter-spacing:0.06em;" class="gold-foil-sweep">올해의 신인상</div>
-                  <div class="title-glint" style="width:260px;"></div>
-                  <div style="font-size:15px;color:var(--text-sub);line-height:1.75;">
+                  <div style="font-family:var(--font-title-kr);font-size:clamp(46px,6.4vw,84px);font-weight:800;letter-spacing:-0.01em;" class="gold-foil-sweep">올해의 신인상</div>
+                  <div class="title-glint" style="width:360px;"></div>
+                  <div style="font-family:var(--font-serif-kr);font-size:clamp(19px,1.9vw,25px);color:var(--text-main);line-height:1.75;">
                     생애 단 한 번뿐인 영예의 신인상.<br />
                     2026년, 가장 설레고 위대한 무대에 데뷔한 두 주인공
                   </div>
@@ -3521,7 +3527,7 @@
           const c3 = escapeHtml(state.captions['rookie_3'] || '함께 기다리는 기적');
           html = `
             <div class="opener-sub-wide" style="margin-bottom:6px;">AWARD 01 WINNER &nbsp;·&nbsp; CO-RECIPIENTS</div>
-            <div style="font-family:var(--font-serif-kr);font-size:clamp(26px,3.6vw,44px);font-weight:700;" class="gold-foil mg-kr-in">
+            <div style="font-family:var(--font-title-kr);font-size:clamp(34px,4.4vw,58px);font-weight:800;letter-spacing:-0.02em;" class="gold-foil mg-kr-in">
               올해의 신인상 — 예비 초보엄마 &amp; ${b}
             </div>
             <div class="diamond-row">
@@ -3564,9 +3570,9 @@
           html = `
             <div class="opener-sub-wide" style="margin-bottom:10px;">AWARD 02 &nbsp;·&nbsp; SPECIAL CHARACTER</div>
             <div class="opener-script">Unanimous Decision</div>
-            <div style="font-family:var(--font-serif-kr);font-size:clamp(34px,5vw,60px);font-weight:700;margin-top:4px;" class="gold-foil-sweep mg-kr-in">올해의 금쪽이상</div>
+            <div style="font-family:var(--font-title-kr);font-size:clamp(48px,6.6vw,88px);font-weight:800;margin-top:4px;letter-spacing:-0.02em;" class="gold-foil-sweep mg-kr-in">올해의 금쪽이상</div>
             <div class="title-glint"></div>
-            <div style="font-size:15px;color:var(--text-sub);line-height:1.8;">
+            <div style="font-family:var(--font-serif-kr);font-size:clamp(19px,1.9vw,25px);color:var(--text-main);line-height:1.8;">
               압도적인 가모장적 카리스마와 1초 만에 전환되는 반전 껌딱지 연기.<br />
               심사위원 만장일치, 올해 가장 강렬한 캐릭터 부문
             </div>
@@ -3578,7 +3584,7 @@
           const c2 = escapeHtml(state.captions['geumjjok_2'] || '혼자 있으면 분리불안 오는 금쪽이');
           html = `
             <div class="opener-sub-wide" style="margin-bottom:4px;">AWARD 02 WINNER &nbsp;·&nbsp; ${w}</div>
-            <div style="font-family:var(--font-serif-kr);font-size:clamp(26px,3.6vw,42px);font-weight:700;" class="gold-foil mg-kr-in">올해의 금쪽이상</div>
+            <div style="font-family:var(--font-title-kr);font-size:clamp(34px,4.4vw,58px);font-weight:800;letter-spacing:-0.02em;" class="gold-foil mg-kr-in">올해의 금쪽이상</div>
             <div class="split-cinema mg-fade-up">
               <div class="split-pane left" ${p1 ? `onclick="openLightboxByKey('geumjjok_1')"` : ''}>
                 ${p1 ? `<img class="bg-photo ken-burns" src="${p1}" alt="${c1}" />` : ''}
@@ -3610,9 +3616,9 @@
           html = `
             <div class="opener-sub-wide" style="margin-bottom:10px;">AWARD 03 &nbsp;·&nbsp; DIGITAL IMPACT</div>
             <div class="opener-script">Non-Stop Transmission</div>
-            <div style="font-family:var(--font-serif-kr);font-size:clamp(32px,4.8vw,58px);font-weight:700;margin-top:4px;" class="gold-foil-sweep mg-kr-in">올해의 인스타 DM 폭탄상</div>
+            <div style="font-family:var(--font-title-kr);font-size:clamp(46px,6.2vw,84px);font-weight:800;margin-top:4px;letter-spacing:-0.02em;" class="gold-foil-sweep mg-kr-in">올해의 인스타 DM 폭탄상</div>
             <div class="title-glint"></div>
-            <div style="font-size:15px;color:var(--text-sub);line-height:1.8;">
+            <div style="font-family:var(--font-serif-kr);font-size:clamp(19px,1.9vw,25px);color:var(--text-main);line-height:1.8;">
               하루 24시간 쉴 틈 없이 쏟아지는 메시지.<br />
               남편이 도대체 어디서부터 읽어야 할지 방향 감각을 잃게 만든 부문
             </div>
@@ -3629,7 +3635,7 @@
           ];
           html = `
             <div class="opener-sub-wide" style="margin-bottom:4px;">AWARD 03 WINNER &nbsp;·&nbsp; ${w}</div>
-            <div style="font-family:var(--font-serif-kr);font-size:clamp(26px,3.6vw,42px);font-weight:700;" class="gold-foil mg-kr-in">올해의 인스타 DM 폭탄상</div>
+            <div style="font-family:var(--font-title-kr);font-size:clamp(34px,4.4vw,58px);font-weight:800;letter-spacing:-0.02em;" class="gold-foil mg-kr-in">올해의 인스타 DM 폭탄상</div>
             <div class="dm-broadcast">
               <div class="dm-ticker-panel">
                 <div class="dm-ticker-top">
@@ -3645,15 +3651,15 @@
               </div>
               <div class="dm-evidence-col">
                 ${dmPhotos.length ? dmPhotos.map(p => `
-                  <div class="gold-rect-frame" style="height:${dmPhotos.length > 1 ? '160px' : '310px'};" onclick="openLightboxByKey('${p.key}')">
+                  <div class="gold-rect-frame" style="height:${dmPhotos.length > 1 ? '215px' : '440px'};" onclick="openLightboxByKey('${p.key}')">
                     <img src="${p.src}" alt="${escapeHtml(p.cap)}" />
-                    <div class="cap">${escapeHtml(p.cap)}</div>
+                    <div class="cap" style="font-size:15px;padding:12px 16px;">${escapeHtml(p.cap)}</div>
                   </div>
                 `).join('') : `
-                  <div class="dm-ticker-panel" style="width:100%;text-align:center;padding:42px 24px;">
-                    <div style="font-family:var(--font-display);font-size:42px;letter-spacing:0.08em;" class="gold-foil">99+</div>
-                    <div style="font-family:var(--font-display);font-size:11px;letter-spacing:0.3em;color:var(--gold-mid);margin:8px 0 14px;">LOST IN THE SCROLL</div>
-                    <div style="font-size:13px;color:var(--text-sub);line-height:1.65;">
+                  <div class="dm-ticker-panel" style="width:100%;text-align:center;padding:58px 30px;">
+                    <div style="font-family:var(--font-display);font-size:64px;letter-spacing:0.08em;" class="gold-foil">99+</div>
+                    <div style="font-family:var(--font-display);font-size:13px;letter-spacing:0.3em;color:var(--gold-mid);margin:10px 0 18px;">LOST IN THE SCROLL</div>
+                    <div style="font-family:var(--font-serif-kr);font-size:18px;color:var(--text-main);line-height:1.75;">
                       위에서부터 읽어야 할지,<br />아래에서부터 읽어야 할지<br />남편을 매번 행복한 혼란에 빠뜨린 기록
                     </div>
                   </div>
@@ -3672,9 +3678,9 @@
           html = `
             <div class="opener-sub-wide" style="margin-bottom:10px;">AWARD 04 &nbsp;·&nbsp; BEST PHOTOGENIC</div>
             <div class="opener-script">Honoring Our Star</div>
-            <div style="font-family:var(--font-serif-kr);font-size:clamp(34px,5vw,60px);font-weight:700;margin-top:4px;" class="gold-foil-sweep mg-kr-in">올해의 포토제닉상</div>
+            <div style="font-family:var(--font-title-kr);font-size:clamp(48px,6.6vw,88px);font-weight:800;margin-top:4px;letter-spacing:-0.02em;" class="gold-foil-sweep mg-kr-in">올해의 포토제닉상</div>
             <div class="title-glint"></div>
-            <div style="font-size:15px;color:var(--text-sub);line-height:1.8;">
+            <div style="font-family:var(--font-serif-kr);font-size:clamp(19px,1.9vw,25px);color:var(--text-main);line-height:1.8;">
               2026년 카메라가 가장 사랑한 얼굴.<br />
               어떤 순간에 셔터를 눌러도 화보가 되었던 최고의 프레임들을 공개합니다.
             </div>
@@ -3683,7 +3689,7 @@
           const photos = getSlidePhotos(['photo_1', 'photo_2', 'photo_3', 'photo_4']);
           html = `
             <div class="opener-sub-wide" style="margin-bottom:4px;">AWARD 04 WINNER &nbsp;·&nbsp; ${w}</div>
-            <div style="font-family:var(--font-serif-kr);font-size:clamp(26px,3.6vw,42px);font-weight:700;" class="gold-foil mg-kr-in">올해의 포토제닉상</div>
+            <div style="font-family:var(--font-title-kr);font-size:clamp(34px,4.4vw,58px);font-weight:800;letter-spacing:-0.02em;" class="gold-foil mg-kr-in">올해의 포토제닉상</div>
             <div class="diamond-cluster">
               ${photos.length ? photos.map((p, i) => `
                 <div class="diamond-unit" style="animation-delay:${i * 0.14}s;">
@@ -3711,31 +3717,31 @@
         // SLIDE 6: 4-CROWN SWEEP BUMPER & DEADPAN TWIST BRIDGE
         html = `
           <div class="opener-sub-wide" style="margin-bottom:8px;">ALL-KILL SWEEP &nbsp;·&nbsp; 4-TIME WINNER</div>
-          <div style="font-family:var(--font-serif-kr);font-size:clamp(28px,4.2vw,50px);font-weight:700;" class="gold-foil-sweep mg-kr-in">
+          <div style="font-family:var(--font-title-kr);font-size:clamp(38px,5.2vw,68px);font-weight:800;letter-spacing:-0.02em;" class="gold-foil-sweep mg-kr-in">
             전 부문 석권 — 4관왕 달성
           </div>
           <div class="medallion-row">
             <div class="medallion" style="animation-delay:0.06s;">
               <div class="m-no">AWARD 01</div>
-              ${svgTrophy(38)}
+              ${svgTrophy(52)}
               <div class="m-name">올해의 신인상</div>
               <div class="m-sub">예비 엄마 &amp; ${b}</div>
             </div>
             <div class="medallion" style="animation-delay:0.18s;">
               <div class="m-no">AWARD 02</div>
-              ${svgTrophy(38)}
+              ${svgTrophy(52)}
               <div class="m-name">올해의 금쪽이상</div>
               <div class="m-sub">가모장적 · 분리불안</div>
             </div>
             <div class="medallion" style="animation-delay:0.30s;">
               <div class="m-no">AWARD 03</div>
-              ${svgTrophy(38)}
+              ${svgTrophy(52)}
               <div class="m-name">인스타 DM 폭탄상</div>
               <div class="m-sub">UNREAD 99+</div>
             </div>
             <div class="medallion" style="animation-delay:0.42s;">
               <div class="m-no">AWARD 04</div>
-              ${svgTrophy(38)}
+              ${svgTrophy(52)}
               <div class="m-name">올해의 포토제닉상</div>
               <div class="m-sub">2026 BEST FRAME</div>
             </div>
@@ -3772,23 +3778,23 @@
                   <img src="${p2}" class="ken-burns" alt="Grand Prize" />
                 </div>
               ` : ''}
-              <div class="lower-third">
-                ${svgTrophy(56)}
+              <div class="lower-third" style="padding:24px 44px 24px 32px;gap:26px;">
+                ${svgTrophy(70)}
                 <div>
-                  <div style="font-family:var(--font-display);font-size:11px;letter-spacing:0.32em;color:var(--gold-hi);margin-bottom:5px;">
+                  <div style="font-family:var(--font-display);font-size:14px;letter-spacing:0.34em;color:var(--gold-hi);margin-bottom:6px;">
                     GRAND PRIZE · BEST WIFE OF MY LIFE
                   </div>
-                  <div style="font-family:var(--font-serif-kr);font-size:clamp(24px,3.4vw,38px);font-weight:700;" class="gold-foil">
+                  <div style="font-family:var(--font-title-kr);font-size:clamp(34px,4.6vw,58px);font-weight:800;letter-spacing:-0.02em;" class="gold-foil">
                     ${w}
                   </div>
                 </div>
               </div>
-              <div class="citation-strip mg-fade-up" style="animation-delay:0.35s;margin-top:0;">
+              <div class="citation-strip mg-fade-up" style="animation-delay:0.35s;margin-top:0;max-width:1220px;">
                 <div class="c-kicker">DEDICATION · 대상 공로</div>
-                <div class="c-body" style="font-size:clamp(16px,2vw,22px);color:#fff9ea;line-height:1.85;">
+                <div class="c-body" style="font-size:clamp(22px,2.55vw,32px);color:#fff9ea;line-height:1.8;">
                   “${citation}”
                 </div>
-                <div style="margin-top:14px;font-size:13px;letter-spacing:0.08em;color:var(--gold-hi);font-weight:600;">
+                <div style="margin-top:18px;font-family:var(--font-sans);font-size:clamp(16px,1.5vw,21px);letter-spacing:0.06em;color:var(--gold-hi);font-weight:600;">
                   ${prize}
                 </div>
               </div>
