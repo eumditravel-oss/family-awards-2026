@@ -1755,6 +1755,145 @@
     .split-char {
       display: inline-block;
       will-change: transform, opacity, filter;
+      background: linear-gradient(
+        180deg,
+        #fffef4 0%,
+        #fae69e 24%,
+        #d8a441 52%,
+        #fae7a6 74%,
+        #9e6e1d 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #f6e095;
+    }
+
+    /* ===== KTO CRYSTAL TROPHY RIG (LOCKED 3D GLASS ENGRAVING + SPECULAR SHEEN) ===== */
+    #trophyRig {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      opacity: 0;
+      will-change: transform, opacity, filter;
+      transform-origin: 50% 50%;
+      pointer-events: none;
+    }
+    #trophyRig img#ktoTrophy {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 1 !important;
+    }
+    /* Precision perspective engraving locked to the frosted crystal glass monolith face */
+    .trophy-engrave-box {
+      position: absolute;
+      left: 50%;
+      top: 47.5%;
+      width: 16.5%;
+      height: 46%;
+      transform: translate(-47%, -50%) perspective(900px) rotateY(-12deg) rotateZ(-0.4deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .trophy-engrave-year {
+      font-family: var(--font-display);
+      font-size: clamp(13px, 1.55vw, 24px);
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;
+      color: #fff4cf;
+      text-shadow: 0 2px 10px rgba(42, 24, 5, 0.72), 0 0 18px rgba(255, 240, 185, 0.55);
+      margin-bottom: 6px;
+    }
+    .trophy-engrave-rule {
+      width: 68%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 242, 195, 0.92), transparent);
+      margin: 5px 0 8px;
+      box-shadow: 0 0 8px rgba(255, 232, 160, 0.6);
+    }
+    .trophy-engrave-sub {
+      font-family: var(--font-display);
+      font-size: clamp(9px, 0.95vw, 14px);
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      padding-left: 0.26em;
+      color: rgba(255, 244, 210, 0.94);
+      text-shadow: 0 2px 8px rgba(38, 22, 4, 0.8);
+      margin-bottom: 4px;
+    }
+    .trophy-engrave-main {
+      font-family: var(--font-display);
+      font-size: clamp(16px, 2.0vw, 30px);
+      font-weight: 900;
+      letter-spacing: 0.13em;
+      padding-left: 0.13em;
+      line-height: 1.08;
+      background: linear-gradient(180deg, #ffffff 0%, #fce8a2 35%, #cf9a3a 65%, #fff5d1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(30, 16, 2, 0.82)) drop-shadow(0 0 14px rgba(255, 236, 170, 0.45));
+    }
+    .trophy-engrave-stars {
+      margin-top: 8px;
+      font-size: clamp(9px, 0.95vw, 14px);
+      letter-spacing: 0.34em;
+      padding-left: 0.34em;
+      color: #fff1bf;
+      text-shadow: 0 0 10px rgba(255, 238, 175, 0.85);
+    }
+    .trophy-glass-sheen {
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(
+        118deg,
+        transparent 34%,
+        rgba(255, 250, 232, 0.08) 43%,
+        rgba(255, 252, 240, 0.62) 50%,
+        rgba(247, 222, 148, 0.18) 56%,
+        transparent 65%
+      );
+      mix-blend-mode: screen;
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+
+    /* Full-stage optical diagonal gold light sweep (replaces cheap 2D Bezier lines!) */
+    #lightSweepOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 84;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #lightSweepBeam {
+      position: absolute;
+      top: -35%;
+      bottom: -35%;
+      left: -45%;
+      width: 38vw;
+      transform: skewX(-24deg);
+      opacity: 0;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(246, 224, 152, 0.06) 28%,
+        rgba(255, 248, 224, 0.42) 50%,
+        rgba(246, 224, 152, 0.06) 72%,
+        transparent 100%
+      );
+      mix-blend-mode: screen;
+      filter: blur(10px);
     }
 
     /* ===== KTO AWARDS SYMMETRIC GOLDEN ARCHES TITLE CREST ===== */
@@ -1762,10 +1901,22 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(18px, 3.2vw, 52px);
+      gap: clamp(18px, 2.8vw, 44px);
       width: 100%;
-      max-width: 1320px;
+      max-width: 1180px;
       margin: 0 auto;
+      transform: translateY(-4.5vh);
+    }
+    .kto-laurel-l, .kto-laurel-r {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .kto-crest-wrap .laurel-svg {
+      width: clamp(66px, 7.2vw, 108px);
+      height: auto;
+      filter: drop-shadow(0 0 22px rgba(248, 226, 152, 0.58)) drop-shadow(0 8px 24px rgba(0, 0, 0, 0.85));
     }
     .kto-crest-center {
       display: flex;
@@ -1775,20 +1926,21 @@
     }
     .kto-year {
       font-family: var(--font-display);
-      font-size: clamp(24px, 3vw, 42px);
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      padding-left: 0.22em;
-      color: #f6eccc;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+      font-size: clamp(24px, 2.8vw, 40px);
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;
+      color: #fff6d9;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.92), 0 0 20px rgba(246, 218, 138, 0.45);
       margin-bottom: 6px;
     }
     .kto-rule {
       position: relative;
-      width: min(560px, 58vw);
+      width: min(560px, 54vw);
       height: 1.5px;
-      background: linear-gradient(90deg, transparent, #e2bd73 16%, #fff9e6 50%, #e2bd73 84%, transparent);
+      background: linear-gradient(90deg, transparent, #e2bd73 14%, #fff9e6 50%, #e2bd73 86%, transparent);
       margin: 8px auto;
+      box-shadow: 0 0 14px rgba(247, 227, 156, 0.45);
     }
     .kto-rule::before, .kto-rule::after {
       content: '◆';
@@ -1796,78 +1948,144 @@
       top: 50%;
       transform: translateY(-52%);
       font-size: 9px;
-      color: #f7e39c;
+      color: #fff3c9;
     }
     .kto-rule::before { left: 10%; }
     .kto-rule::after { right: 10%; }
 
     .kto-eyebrow {
       font-family: var(--font-display);
-      font-size: clamp(16px, 2.2vw, 30px);
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      padding-left: 0.22em;
-      color: #f6eccc;
+      font-size: clamp(16px, 2.05vw, 28px);
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;
+      color: #fbf0cf;
       margin-top: 8px;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.94);
     }
     .kto-main {
+      position: relative;
       font-family: var(--font-display);
-      font-size: clamp(46px, 6.8vw, 96px);
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      padding-left: 0.14em;
-      line-height: 1.04;
-      margin: 4px 0 8px;
-      filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.95));
+      font-size: clamp(42px, 5.5vw, 82px);
+      font-weight: 900;
+      letter-spacing: 0.13em;
+      padding-left: 0.13em;
+      line-height: 1.06;
+      margin: 6px 0 10px;
+      filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.96)) drop-shadow(0 0 24px rgba(245, 216, 132, 0.32));
       white-space: nowrap;
+    }
+    .kto-main.solid-foil {
+      background: linear-gradient(
+        180deg,
+        #fffef4 0%,
+        #fae69e 24%,
+        #d8a441 52%,
+        #fae7a6 74%,
+        #9e6e1d 100%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #f6e095;
     }
     .kto-stars {
       display: inline-flex;
       align-items: center;
       gap: clamp(14px, 2vw, 26px);
-      margin: 12px 0 10px;
-      color: #f8e6a8;
-      filter: drop-shadow(0 0 12px rgba(246, 224, 152, 0.75));
+      margin: 10px 0 8px;
+      color: #fae8ad;
+      filter: drop-shadow(0 0 14px rgba(248, 226, 152, 0.85));
     }
-    .kto-stars .s1 { font-size: 15px; opacity: 0.85; }
-    .kto-stars .s2 { font-size: 20px; opacity: 0.95; }
-    .kto-stars .s3 { font-size: 28px; color: #ffffff; }
+    .kto-stars .s1 { font-size: 14px; opacity: 0.88; }
+    .kto-stars .s2 { font-size: 19px; opacity: 0.96; }
+    .kto-stars .s3 { font-size: 27px; color: #ffffff; }
     .kto-tag {
       font-family: var(--font-display);
-      font-size: clamp(11px, 1.25vw, 16px);
+      font-size: clamp(11px, 1.2vw, 15px);
       letter-spacing: 0.36em;
       padding-left: 0.36em;
-      color: #e6c678;
+      color: #efd184;
       text-transform: uppercase;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
     }
     .kto-kr-dedication {
       font-family: var(--font-serif-kr);
-      font-size: clamp(18px, 1.9vw, 26px);
-      color: #fff8e6;
-      margin-top: 18px;
+      font-size: clamp(17px, 1.8vw, 24px);
+      color: #fff8e8;
+      margin-top: 16px;
       line-height: 1.7;
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.96);
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.98);
     }
 
-    /* KTO Trophy Arc-Move Side Panel (Right side while trophy glides left!) */
+    /* KTO Trophy Arc-Move Side Panel (Matches 8.5s-11.5s Reference: Laurel-Framed Emblem on Right!) */
     .kto-arc-panel {
       width: 100%;
       height: 100%;
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      padding-right: clamp(32px, 8vw, 130px);
+      padding-right: clamp(28px, 6.5vw, 118px);
     }
     .kto-arc-card {
-      max-width: min(560px, 46vw);
+      position: relative;
+      max-width: min(640px, 50vw);
       text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 2vw, 28px);
+      padding: 26px 32px;
+      background: transparent;
+    }
+    .kto-arc-card::before {
+      content: '';
+      position: absolute;
+      inset: -45% -28%;
+      background: radial-gradient(ellipse at center, rgba(16, 9, 3, 0.72) 0%, rgba(16, 9, 3, 0.32) 45%, transparent 74%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .kto-arc-card .laurel-svg {
+      width: clamp(54px, 5.4vw, 84px);
+      height: auto;
+      filter: drop-shadow(0 0 18px rgba(248, 226, 152, 0.55));
+    }
+    .kto-arc-inner {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 28px 34px;
-      background: radial-gradient(ellipse at center, rgba(22, 13, 5, 0.72), rgba(14, 8, 3, 0.2) 80%);
+    }
+
+    /* Gala Countdown Ring Polish */
+    .gala-cd-wrap {
+      position: relative;
+      width: clamp(290px, 44vmin, 440px);
+      height: clamp(290px, 44vmin, 440px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gala-cd-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 22px rgba(247, 227, 156, 0.45));
+    }
+    .gala-cd-num {
+      position: relative;
+      z-index: 3;
+      font-family: var(--font-display);
+      font-weight: 900;
+      line-height: 1;
+      font-size: clamp(138px, 24vmin, 238px);
+      background: linear-gradient(180deg, #ffffff 0%, #fae69e 28%, #d6a23e 56%, #fce9a8 78%, #9b6c1c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #f8e49e;
+      filter: drop-shadow(0 16px 40px rgba(0, 0, 0, 0.96)) drop-shadow(0 0 30px rgba(247, 224, 150, 0.45));
     }
 
     /* KTO Nominee Photo Flash with Signature Gold Curved Corner Ornaments & Chevron Bar */
@@ -1936,8 +2154,41 @@
 </head>
 <body>
 
+  <!-- Global Always-Mounted SVG Metallic Gradients (Never inside display:none so Chrome ALWAYS paints url(#...)!) -->
+  <svg id="globalSvgDefs" aria-hidden="true" focusable="false" style="position:fixed;width:0;height:0;overflow:hidden;pointer-events:none;opacity:0;">
+    <defs>
+      <linearGradient id="lgGold" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFFDF0"/>
+        <stop offset="32%" stop-color="#F8E29B"/>
+        <stop offset="68%" stop-color="#C99638"/>
+        <stop offset="100%" stop-color="#FCE7A2"/>
+      </linearGradient>
+      <linearGradient id="podTop" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#8C611C"/>
+        <stop offset="30%" stop-color="#F7E39C"/>
+        <stop offset="50%" stop-color="#FFFDF0"/>
+        <stop offset="70%" stop-color="#E4B95E"/>
+        <stop offset="100%" stop-color="#785114"/>
+      </linearGradient>
+      <linearGradient id="podSide" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#3E2809"/>
+        <stop offset="28%" stop-color="#C6953B"/>
+        <stop offset="52%" stop-color="#F2D47E"/>
+        <stop offset="76%" stop-color="#9A6D22"/>
+        <stop offset="100%" stop-color="#332006"/>
+      </linearGradient>
+      <linearGradient id="trG" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFF9DF"/>
+        <stop offset="38%" stop-color="#F2D27A"/>
+        <stop offset="72%" stop-color="#B07D26"/>
+        <stop offset="100%" stop-color="#F7E39C"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
   <canvas id="stageCanvas"></canvas>
   <canvas id="fxCanvas"></canvas>
+  <div id="lightSweepOverlay"><div id="lightSweepBeam"></div></div>
   <div id="opticalWipe"></div>
   <div id="shutterFlash"></div>
 
@@ -2048,7 +2299,18 @@
     <!-- Cinema4D/Octane 3D Pre-Render Shot Layers (GSAP 3 Camera Compositor) -->
     <div id="cinemaStage">
       <img id="ktoArches" class="cinema-shot" src="./assets/kto_arches.jpg" alt="" />
-      <img id="ktoTrophy" class="cinema-shot" src="./assets/kto_trophy.jpg" alt="" />
+      <div id="trophyRig">
+        <img id="ktoTrophy" src="./assets/kto_trophy.jpg" alt="" />
+        <div class="trophy-engrave-box" id="trophyEngrave">
+          <div class="trophy-engrave-year">2026</div>
+          <div class="trophy-engrave-rule"></div>
+          <div class="trophy-engrave-sub">OUR GOLDEN</div>
+          <div class="trophy-engrave-main">FAMILY<br/>AWARDS</div>
+          <div class="trophy-engrave-rule"></div>
+          <div class="trophy-engrave-stars">✦ ✦ ✦</div>
+          <div class="trophy-glass-sheen" id="trophySheen"></div>
+        </div>
+      </div>
       <img id="shot1" class="cinema-shot" src="./assets/intro_1_iris.jpg" alt="" />
       <img id="shot2" class="cinema-shot" src="./assets/intro_2_rise.jpg" alt="" />
       <img id="shot3" class="cinema-shot" src="./assets/intro_3_octagon.jpg" alt="" />
@@ -2098,12 +2360,12 @@
 
     <!-- Pre-Show Countdown & Kinetic Opening Motion Graphics Overlay -->
     <div id="introOverlay">
-      <div class="intro-hud-top">
+      <div class="intro-hud-top" id="introHudTop">
         <div class="on-air-badge">
           <span class="on-air-dot"></span>
-          <span>LIVE BROADCAST · 2026 CEREMONY</span>
+          <span>STAND BY · 2026 CEREMONY</span>
         </div>
-        <div class="intro-timecode" id="introTimecode">00:00:05:00</div>
+        <div class="intro-timecode" id="introTimecode">T-00:00:05:00</div>
       </div>
       <div id="introMount" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
       <button class="intro-skip" onclick="finishIntroEarly()">SKIP INTRO · 건너뛰기 ▸</button>
@@ -2121,15 +2383,7 @@
     ============================================================ */
     const SVG_LAUREL = `
       <svg class="laurel-svg" viewBox="0 0 110 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="lgGold" x1="0" y1="0" x2="110" y2="220" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#FFF9E0"/>
-            <stop offset="42%" stop-color="#E6BF67"/>
-            <stop offset="78%" stop-color="#A67624"/>
-            <stop offset="100%" stop-color="#F7E39C"/>
-          </linearGradient>
-        </defs>
-        <path d="M92 204 C 38 172, 24 102, 58 20" stroke="url(#lgGold)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M92 204 C 38 172, 24 102, 58 20" stroke="url(#lgGold)" stroke-width="2.4" stroke-linecap="round"/>
         <g fill="url(#lgGold)">
           <path d="M58 20 C 48 16, 46 6, 56 4 C 62 10, 62 16, 58 20Z"/>
           <path d="M50 38 C 36 33, 30 22, 42 18 C 50 24, 52 32, 50 38Z"/>
@@ -2152,22 +2406,6 @@
 
     const SVG_PODIUM = `
       <svg style="width:min(380px,70vw);height:auto;filter:drop-shadow(0 18px 34px rgba(0,0,0,0.85));" viewBox="0 0 420 90" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="podTop" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#8C611C"/>
-            <stop offset="30%" stop-color="#F7E39C"/>
-            <stop offset="50%" stop-color="#FFFDF0"/>
-            <stop offset="70%" stop-color="#E4B95E"/>
-            <stop offset="100%" stop-color="#785114"/>
-          </linearGradient>
-          <linearGradient id="podSide" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#3E2809"/>
-            <stop offset="28%" stop-color="#C6953B"/>
-            <stop offset="52%" stop-color="#F2D47E"/>
-            <stop offset="76%" stop-color="#9A6D22"/>
-            <stop offset="100%" stop-color="#332006"/>
-          </linearGradient>
-        </defs>
         <!-- Tier 3 (Bottom) -->
         <path d="M22 62 H398 V76 C398 83 314 88 210 88 C106 88 22 83 22 76 Z" fill="url(#podSide)"/>
         <ellipse cx="210" cy="62" rx="188" ry="11" fill="url(#podTop)"/>
@@ -2183,14 +2421,6 @@
     function svgTrophy(size = 44) {
       return `
         <svg width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 0 14px rgba(247,227,156,0.45));flex-shrink:0;">
-          <defs>
-            <linearGradient id="trG" x1="12" y1="6" x2="52" y2="58" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFF9DF"/>
-              <stop offset="38%" stop-color="#F2D27A"/>
-              <stop offset="72%" stop-color="#B07D26"/>
-              <stop offset="100%" stop-color="#F7E39C"/>
-            </linearGradient>
-          </defs>
           <path d="M32 6 L35.2 14.2 L44 14.8 L37.2 20.4 L39.4 29 L32 24.2 L24.6 29 L26.8 20.4 L20 14.8 L28.8 14.2 Z" fill="url(#trG)"/>
           <path d="M23 30 C23 39 27 44 32 45 C37 44 41 39 41 30" stroke="url(#trG)" stroke-width="2.4" stroke-linecap="round"/>
           <path d="M32 45 V53 M21 53 H43 M18 58 H46" stroke="url(#trG)" stroke-width="2.8" stroke-linecap="round"/>
@@ -2610,19 +2840,23 @@
     window.addEventListener('resize', resizeAll);
     resizeAll();
 
-    function spawnGoldComets(count = 2) {
-      for (let i = 0; i < count; i++) {
-        const fromLeft = i % 2 === 0;
-        comets.push({
-          t: 0,
-          speed: 0.017 + Math.random() * 0.007,
-          p0: { x: fromLeft ? -W * 0.08 : W * 1.08, y: H * (0.25 + Math.random() * 0.55) },
-          p1: { x: W * (fromLeft ? 0.32 : 0.68), y: H * (0.08 + Math.random() * 0.28) },
-          p2: { x: W * (fromLeft ? 0.68 : 0.32), y: H * (0.68 + Math.random() * 0.24) },
-          p3: { x: fromLeft ? W * 1.08 : -W * 0.08, y: H * (0.18 + Math.random() * 0.55) },
-          trail: []
-        });
+    function spawnGoldComets(count = 1) {
+      // Replaced tacky 2D Canvas Bezier squiggle lines with a luxury optical diagonal specular light-sweep!
+      const beam = document.getElementById('lightSweepBeam');
+      if (beam && window.gsap) {
+        gsap.killTweensOf(beam);
+        gsap.fromTo(beam,
+          { x: '-20vw', opacity: 0 },
+          {
+            x: '165vw',
+            opacity: Math.min(0.85, 0.5 + count * 0.12),
+            duration: 1.15,
+            ease: 'power2.inOut',
+            onComplete: () => gsap.set(beam, { opacity: 0 })
+          }
+        );
       }
+      WebGLFX.surge(0.38);
     }
 
     function spawnGoldFoil(count = 75) {
@@ -3265,42 +3499,42 @@
         if (sfx.riser) try { sfx.riser.stop(); } catch (e) {}
       }
 
-      function playEpicIntroScore() {
+      function playIntroMusic() {
         init();
         stopIntroScore();
         stopBgm();
+        introTrack = bgmTracks.intro;
+        introTrack.stop();
+        introTrack.volume(0);
+        introTrack.play();
+        introTrack.fade(0, 0.65, 750);
+      }
 
-        // 4.5s: Start real studio epic orchestral trailer track on KTO Arches Reveal!
-        scoreTimers.push(setTimeout(() => {
-          if (!introActive) return;
-          introTrack = bgmTracks.intro;
-          introTrack.stop();
-          introTrack.volume(0);
-          introTrack.play();
-          introTrack.fade(0, 0.65, 750);
-        }, 4450));
+      function playIntroRiser() {
+        init();
+        sfx.riser.stop();
+        sfx.riser.play();
+      }
 
-        // 11.8s: Real Studio Cinematic Drama Riser building into 14.2s Grand Finale!
-        scoreTimers.push(setTimeout(() => {
-          if (!introActive) return;
-          sfx.riser.stop();
-          sfx.riser.play();
-        }, 11800));
+      function playIntroFinale() {
+        init();
+        if (introTrack) introTrack.fade(introTrack.volume(), 0.22, 900);
+        sfx.fanfareHero.stop();
+        sfx.fanfareHero.play();
+        setTimeout(() => {
+          if (introActive) {
+            sfx.applause.stop();
+            sfx.applause.volume(0.58);
+            sfx.applause.play();
+          }
+        }, 380);
+      }
 
-        // 14.2s: Real Triumphant Studio Horns Fanfare + Live Audience Applause!
-        scoreTimers.push(setTimeout(() => {
-          if (!introActive) return;
-          if (introTrack) introTrack.fade(introTrack.volume(), 0.22, 900);
-          sfx.fanfareHero.stop();
-          sfx.fanfareHero.play();
-          setTimeout(() => {
-            if (introActive) {
-              sfx.applause.stop();
-              sfx.applause.volume(0.58);
-              sfx.applause.play();
-            }
-          }, 380);
-        }, 14200));
+      function playEpicIntroScore() {
+        // Now triggered frame-accurately from GSAP master introTl!
+        init();
+        stopIntroScore();
+        stopBgm();
       }
 
       function playCountdownTick(num) {
@@ -3391,7 +3625,8 @@
       return {
         init, startBgm, stopBgm, playWhoosh, playDrumroll, playFanfare,
         playDMBomb, playShutter, playCountdownTick, playCinemaBoom,
-        playCutHit, playEpicIntroScore, stopIntroScore, setMuted
+        playCutHit, playEpicIntroScore, playIntroMusic, playIntroRiser, playIntroFinale,
+        stopIntroScore, setMuted
       };
     })();
 
@@ -3930,14 +4165,16 @@
 
     function resetCinemaShots() {
       if (heroBreathTween) { heroBreathTween.kill(); heroBreathTween = null; }
-      const ids = ['ktoArches', 'ktoTrophy', 'shot1', 'shot2', 'shot3', 'shot4', 'shot5', 'irisBloom', 'macroFlare', 'godraySweep'];
+      const ids = ['ktoArches', 'trophyRig', 'trophySheen', 'shot1', 'shot2', 'shot3', 'shot4', 'shot5', 'irisBloom', 'macroFlare', 'godraySweep'];
       ids.forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         if (window.gsap) gsap.killTweensOf(el);
-        el.style.opacity = '0';
-        el.style.transform = '';
-        el.style.filter = '';
+        if (id !== 'trophySheen') {
+          el.style.opacity = '0';
+          el.style.transform = '';
+          el.style.filter = '';
+        }
       });
     }
 
@@ -3953,7 +4190,7 @@
             <div class="kto-year" id="kYear">2026</div>
             <div class="kto-rule" id="kRule1"></div>
             <div class="kto-eyebrow" id="kEye">OUR GOLDEN FAMILY</div>
-            <div class="kto-main gold-foil-sweep" id="kMain">${useSplit ? splitCharsHtml(enTitle) : escapeHtml(enTitle)}</div>
+            <div class="kto-main ${useSplit ? '' : 'solid-foil'}" id="kMain">${useSplit ? splitCharsHtml(enTitle) : escapeHtml(enTitle)}</div>
             <div class="kto-rule" id="kRule2"></div>
             <div class="kto-stars" id="kStars">
               <span class="s1">✦</span>
@@ -3979,7 +4216,7 @@
         // Live KTO Golden Arches Gala Stage with infinite subtle GSAP breathing!
         const ar = document.getElementById('ktoArches');
         if (window.gsap && ar) {
-          gsap.set(ar, { opacity: 1, scale: 1.04, yPercent: 0, filter: 'brightness(0.88)' });
+          gsap.set(ar, { opacity: 1, scale: 1.04, yPercent: 0, filter: 'brightness(0.84)' });
           heroBreathTween = gsap.to(ar, {
             scale: 1.09, yPercent: -1.0,
             duration: 9.5, repeat: -1, yoyo: true, ease: 'sine.inOut'
@@ -3989,11 +4226,13 @@
         }
       } else if (idx === 1 || idx === 5) {
         // Subtle darkened KTO Crystal Trophy & Golden Arches behind Rookie & 4-Crown slides
-        const tr = document.getElementById('ktoTrophy');
+        const tr = document.getElementById('trophyRig');
+        const eng = document.getElementById('trophyEngrave');
+        if (eng) eng.style.opacity = '0';
         if (window.gsap && tr) {
           gsap.fromTo(tr,
-            { opacity: 0, scale: 1.1, filter: 'brightness(0.28) blur(3px)' },
-            { opacity: 0.36, scale: 1.03, filter: 'brightness(0.32) blur(2px)', duration: 1.4, ease: 'power3.out' }
+            { opacity: 0, scale: 1.1, xPercent: 0, yPercent: 0, filter: 'brightness(0.28) blur(3px)' },
+            { opacity: 0.34, scale: 1.03, xPercent: 0, yPercent: 0, filter: 'brightness(0.32) blur(2px)', duration: 1.4, ease: 'power3.out' }
           );
         }
       }
@@ -4008,22 +4247,31 @@
       const mount = document.getElementById('introMount');
       mount.innerHTML = `
         <div class="cd-stage">
-          <div id="cdNumEl" class="gold-foil-sweep" style="
-            font-family: var(--font-display);
-            font-weight: 900;
-            line-height: 1;
-            font-size: clamp(148px, 28vmin, 270px);
-            filter: drop-shadow(0 16px 46px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 28px rgba(246, 224, 152, 0.45));
-          ">${n}</div>
+          <div class="gala-cd-wrap">
+            <svg class="gala-cd-ring" id="cdRingSvg" viewBox="0 0 360 360" fill="none">
+              <circle cx="180" cy="180" r="164" stroke="rgba(247,227,156,0.22)" stroke-width="1"/>
+              <circle cx="180" cy="180" r="146" stroke="url(#lgGold)" stroke-width="1.5" stroke-dasharray="6 10" opacity="0.72"/>
+              <circle cx="180" cy="180" r="126" stroke="rgba(255,248,224,0.34)" stroke-width="1"/>
+              <path d="M180 8 L184 22 L176 22 Z" fill="#fff6d6"/>
+              <path d="M180 352 L184 338 L176 338 Z" fill="#fff6d6"/>
+              <path d="M8 180 L22 176 L22 184 Z" fill="#fff6d6"/>
+              <path d="M352 180 L338 176 L338 184 Z" fill="#fff6d6"/>
+            </svg>
+            <div class="cd-shockwave"></div>
+            <div id="cdNumEl" class="gala-cd-num">${n}</div>
+          </div>
+          <div class="kto-tag" style="margin-top:18px;opacity:0.86;">2026 FAMILY AWARDS · OPENING SOON</div>
         </div>
       `;
       if (window.gsap) {
         const el = document.getElementById('cdNumEl');
+        const ring = document.getElementById('cdRingSvg');
+        gsap.fromTo(ring, { rotation: -24, scale: 0.92, opacity: 0.45 }, { rotation: 18, scale: 1.03, opacity: 1, duration: 0.86, ease: 'power2.out' });
         gsap.fromTo(el,
-          { opacity: 0, scale: 1.9, filter: 'blur(16px) drop-shadow(0 16px 46px rgba(0,0,0,0.95))' },
-          { opacity: 1, scale: 1.0, filter: 'blur(0px) drop-shadow(0 16px 46px rgba(0,0,0,0.95)) drop-shadow(0 0 28px rgba(246,224,152,0.45))', duration: 0.30, ease: 'expo.out' }
+          { opacity: 0, scale: 1.55, filter: 'blur(10px) drop-shadow(0 16px 40px rgba(0,0,0,0.96))' },
+          { opacity: 1, scale: 1.0, filter: 'blur(0px) drop-shadow(0 16px 40px rgba(0,0,0,0.96)) drop-shadow(0 0 30px rgba(247,224,150,0.45))', duration: 0.24, ease: 'expo.out' }
         );
-        gsap.to(el, { opacity: 0, scale: 0.86, filter: 'blur(8px)', delay: 0.58, duration: 0.26, ease: 'power2.in' });
+        gsap.to(el, { opacity: 0, scale: 0.9, filter: 'blur(4px)', delay: 0.72, duration: 0.16, ease: 'power2.in' });
       }
       WebGLFX.surge(0.32);
     }
@@ -4033,19 +4281,22 @@
       mount.innerHTML = buildKtoCrestHtml(withAnim);
       if (withAnim && window.gsap) {
         const tl = gsap.timeline();
-        tl.fromTo(['.kto-laurel-l', '.kto-laurel-r'],
-            { opacity: 0, scale: 0.84, filter: 'blur(10px)' },
-            { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.1, ease: 'expo.out' }, 0.05)
-          .fromTo('#kYear', { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 0.08)
-          .fromTo(['#kRule1', '#kRule2'], { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.85, ease: 'expo.out' }, 0.14)
-          .fromTo('#kEye', { opacity: 0, letterSpacing: '0.42em' }, { opacity: 1, letterSpacing: '0.22em', duration: 0.9, ease: 'power3.out' }, 0.16)
+        tl.fromTo('.kto-laurel-l',
+            { opacity: 0, x: 26, scale: 0.82, filter: 'blur(8px)' },
+            { opacity: 1, x: 0, scale: 1, filter: 'blur(0px)', duration: 1.05, ease: 'expo.out' }, 0.04)
+          .fromTo('.kto-laurel-r',
+            { opacity: 0, x: -26, scale: 0.82, filter: 'blur(8px)' },
+            { opacity: 1, x: 0, scale: 1, filter: 'blur(0px)', duration: 1.05, ease: 'expo.out' }, 0.04)
+          .fromTo('#kYear', { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.68, ease: 'power3.out' }, 0.08)
+          .fromTo(['#kRule1', '#kRule2'], { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.85, ease: 'expo.out' }, 0.12)
+          .fromTo('#kEye', { opacity: 0, letterSpacing: '0.42em' }, { opacity: 1, letterSpacing: '0.24em', duration: 0.85, ease: 'power3.out' }, 0.14)
           .fromTo('#kMain .split-char',
-            { opacity: 0, y: 24, scale: 1.2, filter: 'blur(12px)' },
-            { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.95, stagger: 0.045, ease: 'expo.out' }, 0.2)
+            { opacity: 0, y: 22, scale: 1.18, filter: 'blur(10px)' },
+            { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.9, stagger: 0.038, ease: 'expo.out' }, 0.18)
           .fromTo('#kStars span',
             { opacity: 0, scale: 0.2 },
-            { opacity: 1, scale: 1, duration: 0.6, stagger: { from: 'center', each: 0.08 }, ease: 'back.out(2)' }, 0.55)
-          .fromTo(['#kTag', '#kKr'], { opacity: 0, y: 16, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, stagger: 0.14, ease: 'power3.out' }, 0.72);
+            { opacity: 1, scale: 1, duration: 0.58, stagger: { from: 'center', each: 0.07 }, ease: 'back.out(2)' }, 0.50)
+          .fromTo(['#kTag', '#kKr'], { opacity: 0, y: 14, filter: 'blur(5px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.85, stagger: 0.12, ease: 'power3.out' }, 0.65);
       }
     }
 
@@ -4056,24 +4307,29 @@
       mount.innerHTML = `
         <div class="kto-arc-panel">
           <div class="kto-arc-card" id="kArcCard">
-            <div class="kto-tag" style="margin-bottom:10px;">STARRING TONIGHT</div>
-            <div style="font-family:var(--font-title-kr);font-size:clamp(34px,4.4vw,60px);font-weight:800;line-height:1.25;white-space:nowrap;" class="gold-foil-sweep">
-              ${w} &amp; ${b}
+            <div class="kto-laurel-l">${SVG_LAUREL}</div>
+            <div class="kto-arc-inner">
+              <div class="kto-tag" style="margin-bottom:8px;">STARRING TONIGHT</div>
+              <div class="kto-rule" style="width:260px;margin:6px auto 12px;"></div>
+              <div style="font-family:var(--font-title-kr);font-size:clamp(30px,3.8vw,52px);font-weight:800;line-height:1.25;white-space:nowrap;" class="gold-foil">
+                ${w} &amp; ${b}
+              </div>
+              <div class="kto-rule" style="width:260px;margin:12px auto 8px;"></div>
+              <div class="kto-stars" style="margin:6px 0 10px;">
+                <span class="s1">✦</span><span class="s2">✦</span><span class="s3">✦</span><span class="s2">✦</span><span class="s1">✦</span>
+              </div>
+              <div style="font-family:var(--font-serif-kr);font-size:clamp(15px,1.55vw,20px);color:#fbf0d4;line-height:1.65;">
+                2026년, 우리 가족의 가장 눈부신 순간들
+              </div>
             </div>
-            <div class="kto-rule" style="width:300px;margin:16px auto;"></div>
-            <div class="kto-stars" style="margin:6px 0 12px;">
-              <span class="s1">✦</span><span class="s2">✦</span><span class="s3">✦</span><span class="s2">✦</span><span class="s1">✦</span>
-            </div>
-            <div style="font-family:var(--font-serif-kr);font-size:clamp(17px,1.7vw,22px);color:#f6eccc;line-height:1.7;">
-              2026년, 우리 가족의 가장 눈부신 순간들
-            </div>
+            <div class="kto-laurel-r">${SVG_LAUREL.replace('class="laurel-svg"', 'class="laurel-svg flip"')}</div>
           </div>
         </div>
       `;
       if (window.gsap) {
         gsap.fromTo('#kArcCard',
-          { opacity: 0, x: 48, filter: 'blur(12px)' },
-          { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.95, ease: 'expo.out' }
+          { opacity: 0, x: 52, scale: 0.94, filter: 'blur(10px)' },
+          { opacity: 1, x: 0, scale: 1, filter: 'blur(0px)', duration: 0.95, ease: 'expo.out' }
         );
       }
     }
@@ -4109,13 +4365,17 @@
 
       const showEl = document.getElementById('showView');
       const overlay = document.getElementById('introOverlay');
+      const hudTop = document.getElementById('introHudTop');
       const tcEl = document.getElementById('introTimecode');
       const mount = document.getElementById('introMount');
+      const trophyEngrave = document.getElementById('trophyEngrave');
+      if (trophyEngrave) trophyEngrave.style.opacity = '1';
 
       showEl.classList.add('intro-running');
       overlay.classList.add('active');
       overlay.style.background = 'transparent';
       mount.innerHTML = '';
+      if (hudTop) hudTop.style.opacity = '1';
 
       introStartPerf = performance.now();
       introElapsedSec = 0;
@@ -4124,109 +4384,108 @@
       // Start synchronized real studio MP3 orchestral score!
       Sound.playEpicIntroScore();
 
+      // Single-Source-of-Truth GSAP 3 Master KTO Gala Timeline (100% Frame-Locked Audio + Visuals + Text!)
       const uploadedPhotos = getAllUploadedPhotos();
 
-      // Build GSAP 3 Master KTO Gala Camera Timeline!
       if (window.gsap) {
-        introTl = gsap.timeline();
+        introTl = gsap.timeline({
+          onUpdate: () => {
+            const el = introTl.time();
+            if (el < 4.5) {
+              const rem = Math.max(0, 4.5 - el);
+              const sec = Math.floor(rem);
+              const fr = Math.floor((rem - sec) * 30);
+              tcEl.textContent = `T-00:00:0${sec}:${String(fr).padStart(2, '0')}`;
+            }
+          }
+        });
 
         // 0.0s - 4.5s: Grand Golden Arches Theater slowly coming into focus during 5-4-3-2-1 countdown
         introTl
-          .set('#ktoArches', { opacity: 1, scale: 1.02, filter: 'brightness(0.42) blur(10px)' }, 0)
-          .to('#ktoArches', { scale: 1.13, filter: 'brightness(0.76) blur(1px)', duration: 4.45, ease: 'power1.inOut' }, 0)
+          .set('#ktoArches', { opacity: 1, scale: 1.03, filter: 'brightness(0.36) blur(10px)' }, 0)
+          .set('#introHudTop', { opacity: 0.92 }, 0)
+          .to('#ktoArches', { scale: 1.12, filter: 'brightness(0.68) blur(2px)', duration: 4.45, ease: 'power1.inOut' }, 0);
 
-          // 4.5s - 8.2s: Spotlight bloom -> KTO Golden Arches Main Title Stage (0.0s-5.2s of reference!)
-          .to('#ktoArches', { scale: 1.04, filter: 'brightness(1.45) blur(4px)', duration: 0.25, ease: 'power2.out' }, 4.5)
-          .to('#ktoArches', { scale: 1.12, filter: 'brightness(0.88) blur(0px)', duration: 3.45, ease: 'power1.out' }, 4.75)
-          .to('#ktoArches', { scale: 1.20, filter: 'brightness(2.0) blur(5px)', duration: 0.26, ease: 'power3.in' }, 7.94)
+        [5, 4, 3, 2, 1].forEach((num, i) => {
+          introTl.call(() => {
+            renderGalaCountdownNumber(num);
+            Sound.playCountdownTick(num);
+          }, null, i * 0.9);
+        });
+
+        // 4.5s: Fade out Countdown HUD & Burst into KTO Golden Arches Main Title Stage!
+        introTl
+          .to('#introHudTop', { opacity: 0, duration: 0.5, ease: 'power2.out' }, 4.45)
+          .call(() => {
+            Sound.playIntroMusic();
+            fireOpticalWipe();
+            Sound.playCinemaBoom();
+            spawnGoldComets(2);
+            WebGLFX.surge(0.7);
+            renderKtoMainCrest(true);
+          }, null, 4.5)
+          .to('#ktoArches', { scale: 1.04, filter: 'brightness(1.38) blur(3px)', duration: 0.26, ease: 'power2.out' }, 4.5)
+          .to('#ktoArches', { scale: 1.11, filter: 'brightness(0.84) blur(0px)', duration: 3.44, ease: 'power1.out' }, 4.76)
+          .to('#ktoArches', { scale: 1.19, filter: 'brightness(1.9) blur(5px)', duration: 0.25, ease: 'power3.in' }, 7.95)
           .set('#ktoArches', { opacity: 0 }, 8.22)
 
-          // 8.2s - 14.2s: Crystal & Brushed Gold Trophy Monolith Hero Rise + KTO Arc-Move Shift!
-          .set('#ktoTrophy', { opacity: 1, scale: 1.28, yPercent: 7, xPercent: 0, filter: 'brightness(2.2) blur(6px)' }, 8.2)
-          .to('#ktoTrophy', { scale: 1.05, yPercent: -1, filter: 'brightness(1.04) blur(0px)', duration: 1.45, ease: 'expo.out' }, 8.2)
-          // Signature KTO Arc-Move: smoothly glide crystal trophy to the left so right space frames laurel card!
-          .to('#ktoTrophy', { scale: 1.12, xPercent: -17, yPercent: 0, filter: 'brightness(0.92)', duration: 2.1, ease: 'power2.inOut' }, 9.65)
-          .to('#ktoTrophy', { scale: 1.24, filter: 'brightness(2.4) blur(6px)', duration: 0.35, ease: 'expo.in' }, 13.85)
-          .set('#ktoTrophy', { opacity: 0 }, 14.22)
+          // 8.2s - 14.2s: Crystal & Brushed Gold Trophy Monolith Hero Rise (With Locked Glass Engraving + Specular Sweep!)
+          .call(() => {
+            mount.innerHTML = '';
+            Sound.playCutHit();
+            WebGLFX.surge(0.55);
+          }, null, 8.2)
+          .set('#trophyRig', { opacity: 1, scale: 1.24, yPercent: 6, xPercent: 0, filter: 'brightness(2.0) blur(5px)' }, 8.2)
+          .set('#trophySheen', { xPercent: -130 }, 8.2)
+          .to('#trophyRig', { scale: 1.04, yPercent: -1, filter: 'brightness(1.02) blur(0px)', duration: 1.35, ease: 'expo.out' }, 8.2)
+          .to('#trophySheen', { xPercent: 160, duration: 1.45, ease: 'power2.inOut' }, 8.55)
 
-          // 14.2s - 16.2s: GRAND GALA RETURN -> Golden Arches Stage (Settles Seamlessly into Live Slide 1!)
-          .set('#ktoArches', { opacity: 1, scale: 1.16, yPercent: 0, filter: 'brightness(2.2) blur(8px)' }, 14.2)
-          .to('#ktoArches', { scale: 1.04, filter: 'brightness(0.88) blur(0px)', duration: 1.85, ease: 'power3.out' }, 14.2);
-      }
+          // 9.65s: Signature KTO Arc-Move -> Glide engraved crystal trophy left (zero edge seam!), reveal laurel Starring card right!
+          .to('#trophyRig', { scale: 1.24, xPercent: -14, yPercent: 0, filter: 'brightness(0.92)', duration: 1.9, ease: 'power2.inOut' }, 9.65)
+          .call(() => {
+            renderKtoTrophyArcText();
+          }, null, 9.75)
+          .fromTo('#trophySheen', { xPercent: -130 }, { xPercent: 160, duration: 1.5, ease: 'power2.inOut' }, 11.1)
+          .call(() => {
+            Sound.playIntroRiser();
+          }, null, 11.8);
 
-      // Live broadcast timecode ticker
-      introTickInterval = setInterval(() => {
-        const el = (performance.now() - introStartPerf) / 1000;
-        if (el < 4.5) {
-          const rem = Math.max(0, 4.5 - el);
-          const sec = Math.floor(rem);
-          const fr = Math.floor((rem - sec) * 30);
-          tcEl.textContent = `T-00:00:0${sec}:${String(fr).padStart(2, '0')}`;
-        } else {
-          const onAir = el - 4.5;
-          const sec = Math.floor(onAir);
-          const fr = Math.floor((onAir - sec) * 30);
-          tcEl.textContent = `ON AIR · 00:00:${String(sec).padStart(2, '0')}:${String(fr).padStart(2, '0')}`;
+        // 11.8s - 14.2s: If user attached photos, flash 2 quick KTO-framed memory teasers!
+        if (uploadedPhotos.length >= 2) {
+          introTl
+            .call(() => {
+              Sound.playWhoosh();
+              renderKtoNomineeFlash(uploadedPhotos[0], '2026 ICONIC MOMENT · 01', '올해의 신인상 & 추억');
+            }, null, 11.8)
+            .call(() => {
+              Sound.playWhoosh();
+              renderKtoNomineeFlash(uploadedPhotos[1], '2026 ICONIC MOMENT · 02', '가장 빛났던 순간들');
+            }, null, 13.0);
         }
-      }, 33);
 
-      // 0.0s - 4.5s: 5-4-3-2-1 Gala Countdown
-      [5, 4, 3, 2, 1].forEach((num, i) => {
-        scheduleIntro(() => {
-          renderGalaCountdownNumber(num);
-          Sound.playCountdownTick(num);
-        }, i * 900);
-      });
-
-      // 4.5s: Golden Arches Main Title Emblem Reveal
-      scheduleIntro(() => {
-        fireOpticalWipe();
-        Sound.playCinemaBoom();
-        spawnGoldComets(2);
-        WebGLFX.surge(0.7);
-        renderKtoMainCrest(true);
-      }, 4500);
-
-      // 8.2s: Crystal Trophy Monolith Hero Rise
-      scheduleIntro(() => {
-        mount.innerHTML = '';
-        Sound.playCutHit();
-        spawnGoldComets(2);
-        WebGLFX.surge(0.55);
-      }, 8200);
-
-      // 9.7s: KTO Arc-Move -> Trophy shifts left, Starring Tonight laurel card reveals right
-      scheduleIntro(() => {
-        renderKtoTrophyArcText();
-      }, 9700);
-
-      // 11.8s - 14.2s: If user attached photos, flash 2 quick KTO-framed memory teasers!
-      if (uploadedPhotos.length >= 2) {
-        scheduleIntro(() => {
-          Sound.playWhoosh();
-          renderKtoNomineeFlash(uploadedPhotos[0], '2026 ICONIC MOMENT · 01', '올해의 신인상 & 추억');
-        }, 11800);
-        scheduleIntro(() => {
-          Sound.playWhoosh();
-          renderKtoNomineeFlash(uploadedPhotos[1], '2026 ICONIC MOMENT · 02', '가장 빛났던 순간들');
-        }, 13000);
+        // 14.2s - 16.4s: GRAND FINALE -> Golden Arches Gala Crest + Real Horns Fanfare + Applause + Gold Foil!
+        introTl
+          .to('#trophyRig', { scale: 1.22, filter: 'brightness(2.2) blur(6px)', duration: 0.35, ease: 'expo.in' }, 13.85)
+          .set('#trophyRig', { opacity: 0 }, 14.22)
+          .set('#ktoArches', { opacity: 1, scale: 1.16, yPercent: 0, filter: 'brightness(2.0) blur(7px)' }, 14.2)
+          .to('#ktoArches', { scale: 1.04, filter: 'brightness(0.84) blur(0px)', duration: 1.85, ease: 'power3.out' }, 14.2)
+          .call(() => {
+            Sound.playIntroFinale();
+            fireOpticalWipe();
+            spawnGoldComets(2);
+            spawnGoldFoil(130);
+            WebGLFX.surge(0.8);
+          }, null, 14.2)
+          .call(() => {
+            if (introActive) renderKtoMainCrest(true);
+          }, null, 14.36)
+          .call(() => {
+            finishIntroEarly(true);
+          }, null, 16.4);
+      } else {
+        // Fallback if GSAP CDN failed
+        finishIntroEarly(false);
       }
-
-      // 14.2s: GRAND FINALE -> Golden Arches Gala Crest + Real Horns Fanfare + Applause + Gold Foil!
-      scheduleIntro(() => {
-        fireOpticalWipe();
-        spawnGoldComets(3);
-        spawnGoldFoil(130);
-        WebGLFX.surge(0.8);
-        setTimeout(() => {
-          if (introActive) renderKtoMainCrest(true);
-        }, 160);
-      }, 14200);
-
-      // 16.4s: Seamless ZERO-CUT handoff into Live Slide 1!
-      scheduleIntro(() => {
-        finishIntroEarly(true);
-      }, 16400);
     }
 
     function finishIntroEarly(fromEnd = false) {
