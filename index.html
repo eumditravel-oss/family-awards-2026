@@ -3160,13 +3160,12 @@
           `;
         } else {
           const dmPhotos = getSlidePhotos(['dm_1', 'dm_2']);
-          const dmSender = w.replace(/^사랑하는\s*/, '');
           const feed = [
-            { text: `${dmSender}님이 릴스를 보냈습니다`, tm: 'JUST NOW', hot: false },
-            { text: `${dmSender}님이 릴스를 보냈습니다`, tm: 'JUST NOW', hot: false },
-            { text: `"오빠 이거 봐봐, 진짜 우리 얘기 아니야?"`, tm: '1M AGO', hot: true },
-            { text: `${dmSender}님이 ${b} 육아템 게시물을 보냈습니다`, tm: '2M AGO', hot: false },
-            { text: `"아까 보낸 거 봤어? 여기 주말에 가자"`, tm: '3M AGO', hot: true },
+            { text: `euuum님이 릴스를 보냈습니다`, tm: 'JUST NOW', hot: false },
+            { text: `euuum님이 릴스를 보냈습니다`, tm: 'JUST NOW', hot: false },
+            { text: `"진짜 우리 얘기 아니야?"`, tm: '1M AGO', hot: true },
+            { text: `euuum님이 ${b} 육아템 게시물을 보냈습니다`, tm: '2M AGO', hot: false },
+            { text: `"우와아ㅏㅏ 좋댜ㅑㅑ"`, tm: '3M AGO', hot: true },
             { text: `남편 시점: 스크롤을 올려도 첫 메시지가 안 나옴`, tm: 'UNREAD 99+', hot: false }
           ];
           html = `
