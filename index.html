@@ -713,6 +713,92 @@
       line-height: 1.75;
     }
 
+    /* Rule-of-Thirds Hero Title Layout (Matches YouTube Reference 21s-26.5s!) */
+    .hero3d-scene {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-left: clamp(12px, 5vw, 72px);
+    }
+    .hero3d-title-col {
+      max-width: min(560px, 52vw);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: heroTitleReveal 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes heroTitleReveal {
+      0% { opacity: 0; filter: blur(18px); transform: scale(1.08) translateY(10px); }
+      100% { opacity: 1; filter: blur(0); transform: scale(1) translateY(0); }
+    }
+    .hero3d-sub-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-script);
+      font-size: clamp(15px, 1.8vw, 22px);
+      letter-spacing: 0.14em;
+      color: #f6eccc;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8);
+    }
+    .hero3d-sub-line::before, .hero3d-sub-line::after {
+      content: '';
+      width: clamp(28px, 4vw, 56px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e2bd73);
+    }
+    .hero3d-sub-line::after {
+      background: linear-gradient(90deg, #e2bd73, transparent);
+    }
+    .hero3d-main {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5.2vw, 74px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1.06;
+      filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.92));
+    }
+    .hero3d-underline {
+      position: relative;
+      width: min(440px, 44vw);
+      height: 1.5px;
+      margin: 12px auto 22px;
+      background: linear-gradient(90deg, transparent, #b4814e 18%, #f6eccc 50%, #b4814e 82%, transparent);
+    }
+    .hero3d-underline::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 96px;
+      height: 22px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, #ffffff 0%, rgba(246, 236, 204, 0.72) 32%, rgba(226, 189, 115, 0.25) 60%, transparent 80%);
+      animation: flareBreath 2.6s ease-in-out infinite alternate;
+    }
+    @keyframes flareBreath {
+      0% { opacity: 0.65; transform: translate(-50%, -50%) scale(0.92); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1.18); }
+    }
+    .hero3d-kr {
+      font-family: var(--font-serif-kr);
+      font-size: clamp(14px, 1.55vw, 19px);
+      color: #f6eccc;
+      line-height: 1.85;
+      letter-spacing: 0.05em;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95);
+    }
+
+    @media (max-width: 820px) {
+      .hero3d-scene { justify-content: center; padding-left: 0; align-items: flex-end; padding-bottom: 24px; }
+      .hero3d-title-col { max-width: 92vw; }
+      .hero3d-underline { width: 70vw; }
+    }
+
     /* ===== PIN 1: LAUREL WREATH + 3-TIER GOLD PODIUM ===== */
     .podium-stage {
       position: relative;
@@ -2205,8 +2291,10 @@
     const fCtx = fxCanvas.getContext('2d');
 
     let W = window.innerWidth, H = window.innerHeight;
-    let stageMode = 'faceted'; // 'faceted' | 'podium' | 'amber_dots' | 'curtain'
+    let stageMode = 'faceted'; // 'faceted' | 'podium' | 'amber_dots' | 'curtain' | 'epic_intro' | 'hero3d'
     let timeSec = 0;
+    let introElapsedSec = 0;
+    let introStartPerf = 0;
 
     // 3D Faceted Obsidian-Gold Architecture Shards (Pin 2)
     const shards = [
@@ -2488,12 +2576,691 @@
       drawHalftoneCorners(ctx);
     }
 
+    /* ============================================================
+       EPIC 3D GOLDEN STAR AWARDS OPENER ENGINE
+       (YouTube Reference o5NzlRqs4zA: Mechanical Iris -> Star Rise
+        -> Low-Angle God Rays -> Octagonal Filigree Orbit -> Crown Glint
+        -> Rule-of-Thirds Hero Stage + Spiral Gold Beads)
+    ============================================================ */
+    const Epic3D = (() => {
+      function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function easeOutCubic(t) { return 1 - Math.pow(1 - clamp(t, 0, 1), 3); }
+      function easeInOutQuad(t) { t = clamp(t, 0, 1); return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2; }
+
+      // 3D perspective camera projection (World: X right, Y up, Z forward toward viewer)
+      function proj3D(x, y, z, cam) {
+        let dx = x - cam.x;
+        let dy = y - cam.y;
+        let dz = z - cam.z;
+        // Yaw around Y
+        const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+        const rx = dx * cy - dz * sy;
+        const rz = dx * sy + dz * cy;
+        // Pitch around X
+        const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+        const ry = dy * cp - rz * sp;
+        const fz = dy * sp + rz * cp;
+        const depth = -fz;
+        if (depth <= 0.15) return null;
+        const fov = Math.min(W, H) * (cam.fov || 0.95);
+        return {
+          sx: W * (cam.cx ?? 0.5) + (rx / depth) * fov,
+          sy: H * (cam.cy ?? 0.52) - (ry / depth) * fov,
+          depth,
+          scale: fov / depth
+        };
+      }
+
+      // Complementary Indigo-Navy + Violet Haze Sky & Volumetric God-Rays
+      function drawIndigoGoldSky(ctx, rayCenterX, rayCenterY, warmIntensity, coolRayIntensity, raySpin) {
+        // Deep Navy-Indigo base (#1b1a26 -> #101322 -> #090a14)
+        const sky = ctx.createRadialGradient(
+          W * 0.55, H * 0.48, 20,
+          W * 0.5, H * 0.5, Math.max(W, H) * 0.85
+        );
+        sky.addColorStop(0, '#27263a');
+        sky.addColorStop(0.42, '#1b1a26');
+        sky.addColorStop(0.78, '#101220');
+        sky.addColorStop(1, '#080911');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, H);
+
+        // Upper-left violet/magenta atmospheric haze (#5c5264)
+        const haze = ctx.createRadialGradient(W * 0.16, H * 0.14, 10, W * 0.2, H * 0.2, W * 0.52);
+        haze.addColorStop(0, 'rgba(116, 94, 134, 0.34)');
+        haze.addColorStop(0.5, 'rgba(92, 82, 100, 0.14)');
+        haze.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = haze;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+
+        // Warm champagne-gold radial volumetric god-rays behind the trophy
+        if (warmIntensity > 0.01) {
+          const rayCount = 34;
+          const maxLen = Math.max(W, H) * 1.05;
+          for (let i = 0; i < rayCount; i++) {
+            const ang = (i / rayCount) * Math.PI * 2 + raySpin * (i % 2 === 0 ? 0.12 : -0.07);
+            const spread = 0.032 + (i % 3) * 0.022;
+            const pulse = 0.55 + 0.45 * Math.sin(timeSec * 1.4 + i * 1.7);
+            const a = warmIntensity * pulse * (i % 2 === 0 ? 0.14 : 0.08);
+            const gx = rayCenterX + Math.cos(ang) * maxLen;
+            const gy = rayCenterY + Math.sin(ang) * maxLen;
+            const g = ctx.createLinearGradient(rayCenterX, rayCenterY, gx, gy);
+            g.addColorStop(0, `rgba(246, 236, 204, ${(a * 1.8).toFixed(3)})`);
+            g.addColorStop(0.28, `rgba(226, 189, 115, ${a.toFixed(3)})`);
+            g.addColorStop(0.65, `rgba(180, 129, 78, ${(a * 0.35).toFixed(3)})`);
+            g.addColorStop(1, 'rgba(133, 84, 46, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.moveTo(rayCenterX, rayCenterY);
+            ctx.lineTo(rayCenterX + Math.cos(ang - spread) * maxLen, rayCenterY + Math.sin(ang - spread) * maxLen);
+            ctx.lineTo(rayCenterX + Math.cos(ang + spread) * maxLen, rayCenterY + Math.sin(ang + spread) * maxLen);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // Molten cream-gold core bloom
+          const core = ctx.createRadialGradient(rayCenterX, rayCenterY, 0, rayCenterX, rayCenterY, Math.min(W, H) * 0.48);
+          core.addColorStop(0, `rgba(255, 250, 232, ${(0.72 * warmIntensity).toFixed(3)})`);
+          core.addColorStop(0.22, `rgba(226, 189, 115, ${(0.38 * warmIntensity).toFixed(3)})`);
+          core.addColorStop(0.58, `rgba(133, 84, 46, ${(0.14 * warmIntensity).toFixed(3)})`);
+          core.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = core;
+          ctx.beginPath();
+          ctx.arc(rayCenterX, rayCenterY, Math.min(W, H) * 0.48, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Cool indigo-blue diagonal overhead stage god-rays (Hero Shot 21s-26.5s)
+        if (coolRayIntensity > 0.01) {
+          const beams = [
+            { x0: W * 0.56, x1: W * 0.44, w: 120 },
+            { x0: W * 0.72, x1: W * 0.62, w: 150 },
+            { x0: W * 0.86, x1: W * 0.78, w: 110 },
+            { x0: W * 0.24, x1: W * 0.36, w: 140 }
+          ];
+          beams.forEach((b, i) => {
+            const sw = Math.sin(timeSec * 0.65 + i) * 26;
+            const g = ctx.createLinearGradient(b.x0, 0, b.x1 + sw, H * 0.9);
+            g.addColorStop(0, `rgba(128, 168, 224, ${(0.16 * coolRayIntensity).toFixed(3)})`);
+            g.addColorStop(0.55, `rgba(92, 128, 192, ${(0.07 * coolRayIntensity).toFixed(3)})`);
+            g.addColorStop(1, 'rgba(60, 88, 148, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.moveTo(b.x0 - b.w * 0.35, 0);
+            ctx.lineTo(b.x0 + b.w * 0.35, 0);
+            ctx.lineTo(b.x1 + sw + b.w, H * 0.92);
+            ctx.lineTo(b.x1 + sw - b.w, H * 0.92);
+            ctx.closePath();
+            ctx.fill();
+          });
+        }
+        ctx.restore();
+      }
+
+      // Shot 1 (0.0s-4.5s): 3D Antique-Gold Mechanical Gyroscope & 10-Blade Camera Aperture
+      function drawMechanicalIris(ctx, t) {
+        // Dark navy-brown backdrop
+        const bg = ctx.createRadialGradient(W * 0.5, H * 0.5, 20, W * 0.5, H * 0.5, Math.max(W, H) * 0.75);
+        bg.addColorStop(0, '#2a1c11');
+        bg.addColorStop(0.52, '#16131c');
+        bg.addColorStop(1, '#08070c');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Aperture opens stepwise on 5,4,3,2,1 then snaps wide open at 4.1s-4.6s!
+        let openAmt = 0.05;
+        if (t < 1.0) openAmt = 0.04 + 0.04 * easeOutCubic(t);
+        else if (t < 2.0) openAmt = 0.08 + 0.06 * easeOutCubic(t - 1.0);
+        else if (t < 3.0) openAmt = 0.14 + 0.09 * easeOutCubic(t - 2.0);
+        else if (t < 4.0) openAmt = 0.23 + 0.14 * easeOutCubic(t - 3.0);
+        else openAmt = 0.37 + 0.63 * easeOutCubic((t - 4.0) / 0.55);
+
+        const cx = W * 0.5;
+        const cy = H * 0.5;
+        const R = Math.min(W, H) * (0.37 + t * 0.014);
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        // Subtle 3D tilt perspective feel
+        ctx.scale(1, 0.86 + openAmt * 0.06);
+        ctx.rotate(-0.18 + t * 0.08);
+
+        // Blinding cream-white glowing core behind the blades!
+        const portalG = ctx.createRadialGradient(0, 0, 0, 0, 0, R * 0.92);
+        portalG.addColorStop(0, '#ffffff');
+        portalG.addColorStop(0.35, '#fff6dc');
+        portalG.addColorStop(0.7, '#e2bd73');
+        portalG.addColorStop(1, '#4b3125');
+        ctx.fillStyle = portalG;
+        ctx.beginPath();
+        ctx.arc(0, 0, R * 0.84, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 10 Mechanical Antique-Gold Iris Blades
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, R * 0.82, 0, Math.PI * 2);
+        ctx.clip();
+
+        const blades = 10;
+        const holeR = R * (0.04 + openAmt * 0.78);
+        for (let i = 0; i < blades; i++) {
+          const baseAng = (i / blades) * Math.PI * 2 + t * 0.25;
+          ctx.save();
+          ctx.rotate(baseAng);
+          const pivotX = R * 0.78;
+          ctx.translate(pivotX, 0);
+          ctx.rotate(-0.42 - openAmt * 0.92);
+
+          const bgBlade = ctx.createLinearGradient(-R * 0.9, -R * 0.2, 0, R * 0.45);
+          bgBlade.addColorStop(0, '#14121d');
+          bgBlade.addColorStop(0.45, '#2b2019');
+          bgBlade.addColorStop(0.82, '#784c24');
+          bgBlade.addColorStop(1, '#e2bd73');
+          ctx.fillStyle = bgBlade;
+          ctx.strokeStyle = 'rgba(246, 236, 204, 0.55)';
+          ctx.lineWidth = 1.6;
+
+          ctx.beginPath();
+          ctx.moveTo(0, -R * 0.14);
+          ctx.quadraticCurveTo(-R * 0.55, -R * 0.28, -R * 0.98, R * 0.08);
+          ctx.lineTo(-R * 0.72, R * 0.48);
+          ctx.quadraticCurveTo(-R * 0.28, R * 0.24, 0, R * 0.22);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Geometric spirograph lattice lines (1.0s of reference!)
+        ctx.strokeStyle = `rgba(226, 189, 115, ${(0.35 * (1 - openAmt)).toFixed(3)})`;
+        ctx.lineWidth = 1;
+        for (let k = 0; k < 18; k++) {
+          ctx.save();
+          ctx.rotate((k / 18) * Math.PI * 2 - t * 0.18);
+          ctx.beginPath();
+          ctx.ellipse(R * 0.24, 0, R * 0.55, R * 0.28, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.restore(); // end inner clip
+
+        // Outer beveled antique-gold gyroscope rings
+        [
+          { r: R * 0.84, w: 14, c1: '#59371b', c2: '#f6eccc', c3: '#85542e' },
+          { r: R * 0.96, w: 8,  c1: '#85542e', c2: '#e2bd73', c3: '#3b2413' },
+          { r: R * 1.12, w: 4,  c1: '#4b3125', c2: '#e2bd73', c3: '#1b1a26' }
+        ].forEach((ring, idx) => {
+          const rg = ctx.createLinearGradient(-ring.r, -ring.r, ring.r, ring.r);
+          rg.addColorStop(0, ring.c1);
+          rg.addColorStop(0.38, ring.c2);
+          rg.addColorStop(0.7, ring.c3);
+          rg.addColorStop(1, ring.c2);
+          ctx.strokeStyle = rg;
+          ctx.lineWidth = ring.w;
+          ctx.beginPath();
+          ctx.arc(0, 0, ring.r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Precision engraved ticks rotating counter-direction
+          ctx.save();
+          ctx.rotate(t * (idx % 2 === 0 ? 0.35 : -0.28));
+          ctx.strokeStyle = 'rgba(246, 236, 204, 0.5)';
+          ctx.lineWidth = 1.4;
+          const ticks = idx === 0 ? 48 : 36;
+          for (let j = 0; j < ticks; j++) {
+            const a = (j / ticks) * Math.PI * 2;
+            const len = j % 4 === 0 ? 12 : 6;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(a) * (ring.r - len), Math.sin(a) * (ring.r - len));
+            ctx.lineTo(Math.cos(a) * (ring.r + 2), Math.sin(a) * (ring.r + 2));
+            ctx.stroke();
+          }
+          ctx.restore();
+        });
+
+        // Chromatic aberration rainbow rim glint on left edge (0.5s-1.5s of reference!)
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        const ca = ctx.createLinearGradient(-R * 1.15, -R * 0.4, -R * 0.72, R * 0.45);
+        ca.addColorStop(0, 'rgba(255, 90, 90, 0)');
+        ca.addColorStop(0.28, 'rgba(255, 190, 80, 0.35)');
+        ca.addColorStop(0.5, 'rgba(100, 235, 180, 0.25)');
+        ca.addColorStop(0.72, 'rgba(110, 150, 255, 0.28)');
+        ca.addColorStop(1, 'rgba(180, 90, 255, 0)');
+        ctx.strokeStyle = ca;
+        ctx.lineWidth = 16;
+        ctx.beginPath();
+        ctx.arc(0, 0, R * 0.98, Math.PI * 0.68, Math.PI * 1.32);
+        ctx.stroke();
+        ctx.restore();
+
+        // Rising light spill from open center
+        if (holeR > R * 0.08) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          const spill = ctx.createRadialGradient(0, 0, 0, 0, 0, holeR * 2.2);
+          spill.addColorStop(0, `rgba(255, 252, 236, ${(0.6 + openAmt * 0.4).toFixed(2)})`);
+          spill.addColorStop(0.45, `rgba(226, 189, 115, ${(0.25 + openAmt * 0.35).toFixed(2)})`);
+          spill.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = spill;
+          ctx.beginPath();
+          ctx.arc(0, 0, holeR * 2.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      // 3D Projected Ornate Octagonal Golden Filigree Stage Floor (y = 0)
+      function drawOctagonalStage(ctx, cam, glowStrength = 1.0) {
+        // Dark indigo-gold floor reflection base
+        const octRings = [
+          { r: 7.4, stroke: 'rgba(180, 129, 78, 0.48)', w: 2.2, fill: 'rgba(24, 21, 34, 0.72)' },
+          { r: 5.5, stroke: 'rgba(226, 189, 115, 0.68)', w: 2.8, fill: 'rgba(34, 26, 20, 0.55)' },
+          { r: 3.6, stroke: 'rgba(246, 236, 204, 0.92)', w: 3.4, fill: 'rgba(42, 30, 18, 0.65)' },
+          { r: 2.45, stroke: '#fff7de', w: 2.0, fill: 'rgba(22, 20, 32, 0.82)' }
+        ];
+
+        // Project octagon rings
+        octRings.forEach((ring, ri) => {
+          const pts = [];
+          for (let i = 0; i < 8; i++) {
+            const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+            const p = proj3D(Math.cos(a) * ring.r, 0, Math.sin(a) * ring.r, cam);
+            if (p) pts.push(p);
+          }
+          if (pts.length === 8) {
+            ctx.beginPath();
+            pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
+            ctx.closePath();
+            ctx.fillStyle = ring.fill;
+            ctx.fill();
+            ctx.strokeStyle = ring.stroke;
+            ctx.lineWidth = ring.w;
+            ctx.stroke();
+
+            // Inner glowing cream-gold rim light on the main octagon (10s-12s & 21s-26.5s!)
+            if (ri === 2) {
+              ctx.save();
+              ctx.globalCompositeOperation = 'lighter';
+              ctx.strokeStyle = `rgba(246, 236, 204, ${(0.55 * glowStrength).toFixed(2)})`;
+              ctx.lineWidth = 7;
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+        });
+
+        // 16 Radial Golden Filigree Spokes & Arabesque Diamond Arches on floor
+        ctx.save();
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * Math.PI * 2;
+          const aNext = ((i + 0.5) / 16) * Math.PI * 2;
+          const pIn = proj3D(Math.cos(a) * 2.45, 0, Math.sin(a) * 2.45, cam);
+          const pMid = proj3D(Math.cos(aNext) * 4.5, 0, Math.sin(aNext) * 4.5, cam);
+          const pOut = proj3D(Math.cos(a) * 7.4, 0, Math.sin(a) * 7.4, cam);
+          const pIn2 = proj3D(Math.cos(a + Math.PI / 8) * 2.45, 0, Math.sin(a + Math.PI / 8) * 2.45, cam);
+          if (pIn && pOut) {
+            ctx.strokeStyle = i % 2 === 0 ? 'rgba(226, 189, 115, 0.55)' : 'rgba(180, 129, 78, 0.34)';
+            ctx.lineWidth = i % 2 === 0 ? 1.8 : 1.1;
+            ctx.beginPath();
+            ctx.moveTo(pIn.sx, pIn.sy);
+            ctx.lineTo(pOut.sx, pOut.sy);
+            ctx.stroke();
+          }
+          if (pIn && pMid && pIn2) {
+            ctx.strokeStyle = 'rgba(226, 189, 115, 0.42)';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(pIn.sx, pIn.sy);
+            ctx.lineTo(pMid.sx, pMid.sy);
+            ctx.lineTo(pIn2.sx, pIn2.sy);
+            ctx.stroke();
+          }
+        }
+
+        // Circular tiered glowing center pedestal right beneath the 3D Star
+        [1.75, 1.35, 0.92].forEach((r, idx) => {
+          const yTier = idx * 0.14;
+          const pts = [];
+          for (let k = 0; k < 28; k++) {
+            const a = (k / 28) * Math.PI * 2;
+            const p = proj3D(Math.cos(a) * r, yTier, Math.sin(a) * r, cam);
+            if (p) pts.push(p);
+          }
+          if (pts.length > 10) {
+            ctx.beginPath();
+            pts.forEach((p, j) => j === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
+            ctx.closePath();
+            ctx.fillStyle = idx === 2 ? 'rgba(246, 236, 204, 0.32)' : 'rgba(133, 84, 46, 0.42)';
+            ctx.fill();
+            ctx.strokeStyle = idx === 2 ? '#fff9e6' : '#e2bd73';
+            ctx.lineWidth = idx === 2 ? 2.6 : 1.8;
+            ctx.stroke();
+          }
+        });
+
+        // Golden floor glow bloom at origin (0, 0.2, 0)
+        const pOrigin = proj3D(0, 0.25, 0, cam);
+        if (pOrigin) {
+          ctx.globalCompositeOperation = 'lighter';
+          const rad = clamp(pOrigin.scale * 2.2, 40, W * 0.38);
+          const fl = ctx.createRadialGradient(pOrigin.sx, pOrigin.sy, 0, pOrigin.sx, pOrigin.sy, rad);
+          fl.addColorStop(0, `rgba(255, 250, 230, ${(0.75 * glowStrength).toFixed(2)})`);
+          fl.addColorStop(0.32, `rgba(226, 189, 115, ${(0.38 * glowStrength).toFixed(2)})`);
+          fl.addColorStop(1, 'rgba(133, 84, 46, 0)');
+          ctx.fillStyle = fl;
+          ctx.beginPath();
+          ctx.arc(pOrigin.sx, pOrigin.sy, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // True 3D Faceted Metallic Gold Star Trophy + 3 Sweeping Ribbon Pillars
+      function draw3DStarTrophy(ctx, cam, riseY = 0, rotY = 0, tipFlare = 0) {
+        const cosR = Math.cos(rotY), sinR = Math.sin(rotY);
+        const rot = (x, y, z) => ({
+          x: x * cosR - z * sinR,
+          y: y + riseY,
+          z: x * sinR + z * cosR
+        });
+
+        // 1) Three Sweeping Tapered Gold Ribbon Legs rising from base (y=0.2) to star (y=2.9)
+        const legAngles = [0, (Math.PI * 2) / 3, (Math.PI * 4) / 3];
+        const legs = legAngles.map((la, li) => {
+          const midP = rot(Math.cos(la) * 0.45, 1.5, Math.sin(la) * 0.45);
+          const mp = proj3D(midP.x, midP.y, midP.z, cam);
+          return { la, li, depth: mp ? mp.depth : 10 };
+        }).sort((a, b) => b.depth - a.depth);
+
+        legs.forEach(({ la }) => {
+          const steps = 10;
+          const leftEdge = [], rightEdge = [];
+          for (let s = 0; s <= steps; s++) {
+            const u = s / steps;
+            const y = 0.25 + u * 2.85;
+            const rad = lerp(0.72, 0.22, Math.pow(u, 0.85)) + Math.sin(u * Math.PI) * 0.14;
+            const twist = la + u * 0.55;
+            const halfW = lerp(0.19, 0.075, u);
+            const c1 = rot(Math.cos(twist - halfW) * rad, y, Math.sin(twist - halfW) * rad);
+            const c2 = rot(Math.cos(twist + halfW) * rad, y, Math.sin(twist + halfW) * rad);
+            const p1 = proj3D(c1.x, c1.y, c1.z, cam);
+            const p2 = proj3D(c2.x, c2.y, c2.z, cam);
+            if (p1 && p2) { leftEdge.push(p1); rightEdge.push(p2); }
+          }
+          if (leftEdge.length > 2) {
+            ctx.beginPath();
+            leftEdge.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy));
+            for (let j = rightEdge.length - 1; j >= 0; j--) ctx.lineTo(rightEdge[j].sx, rightEdge[j].sy);
+            ctx.closePath();
+
+            const first = leftEdge[0], last = leftEdge[leftEdge.length - 1];
+            const lg = ctx.createLinearGradient(first.sx, first.sy, last.sx, last.sy);
+            lg.addColorStop(0, '#5a3819');
+            lg.addColorStop(0.35, '#d4a34c');
+            lg.addColorStop(0.65, '#f6eccc');
+            lg.addColorStop(1, '#8c5a29');
+            ctx.fillStyle = lg;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255, 248, 220, 0.65)';
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+        });
+
+        // 2) True 3D Beveled 5-Point Star (20 triangular facets with directional gold shading!)
+        const yc = 3.55;
+        const rOuter = 1.02, rInner = 0.43, zThick = 0.34;
+        const ringPts = [];
+        for (let i = 0; i < 10; i++) {
+          const ang = Math.PI / 2 + (i * Math.PI) / 5;
+          const r = i % 2 === 0 ? rOuter : rInner;
+          ringPts.push(rot(Math.cos(ang) * r, yc + Math.sin(ang) * r, 0));
+        }
+        const apexFront = rot(0, yc, zThick);
+        const apexBack = rot(0, yc, -zThick);
+
+        // Key light (warm top-right-front)
+        const lx = 0.45, ly = 0.65, lz = 0.61;
+        const tris = [];
+        for (let i = 0; i < 10; i++) {
+          const a = ringPts[i];
+          const b = ringPts[(i + 1) % 10];
+          // Front facet
+          tris.push([apexFront, a, b]);
+          // Back facet
+          tris.push([apexBack, b, a]);
+        }
+
+        const projectedTris = [];
+        tris.forEach(([v0, v1, v2]) => {
+          const p0 = proj3D(v0.x, v0.y, v0.z, cam);
+          const p1 = proj3D(v1.x, v1.y, v1.z, cam);
+          const p2 = proj3D(v2.x, v2.y, v2.z, cam);
+          if (!p0 || !p1 || !p2) return;
+
+          // Compute 3D facet normal
+          const ux = v1.x - v0.x, uy = v1.y - v0.y, uz = v1.z - v0.z;
+          const vx = v2.x - v0.x, vy = v2.y - v0.y, vz = v2.z - v0.z;
+          let nx = uy * vz - uz * vy;
+          let ny = uz * vx - ux * vz;
+          let nz = ux * vy - uy * vx;
+          const nl = Math.hypot(nx, ny, nz) || 1;
+          nx /= nl; ny /= nl; nz /= nl;
+
+          const ndotl = clamp(Math.abs(nx * lx + ny * ly + nz * lz), 0, 1);
+          const spec = Math.pow(ndotl, 5);
+          const avgDepth = (p0.depth + p1.depth + p2.depth) / 3;
+          projectedTris.push({ p0, p1, p2, ndotl, spec, avgDepth });
+        });
+
+        // Painter's sort back-to-front
+        projectedTris.sort((a, b) => b.avgDepth - a.avgDepth);
+
+        projectedTris.forEach(({ p0, p1, p2, ndotl, spec }) => {
+          // Antique gold ramp: #3e2613 -> #b4814e -> #e2bd73 -> #fff9e6
+          const r = Math.round(lerp(62, 248, ndotl) + spec * 12);
+          const g = Math.round(lerp(38, 214, ndotl) + spec * 36);
+          const b = Math.round(lerp(19, 138, ndotl) + spec * 88);
+          ctx.fillStyle = `rgb(${clamp(r,0,255)}, ${clamp(g,0,255)}, ${clamp(b,0,255)})`;
+          ctx.beginPath();
+          ctx.moveTo(p0.sx, p0.sy);
+          ctx.lineTo(p1.sx, p1.sy);
+          ctx.lineTo(p2.sx, p2.sy);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = `rgba(255, 246, 214, ${(0.22 + spec * 0.65).toFixed(2)})`;
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        });
+
+        // Star Crown Top Tip Optical Lens Flare! (18.0s-19.0s & 21.0s+ of reference!)
+        const topTipWorld = ringPts[0];
+        const pTip = proj3D(topTipWorld.x, topTipWorld.y, topTipWorld.z, cam);
+        if (pTip && tipFlare > 0.01) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          const flR = clamp(pTip.scale * 1.15 * tipFlare, 24, W * 0.35);
+          const fg = ctx.createRadialGradient(pTip.sx, pTip.sy, 0, pTip.sx, pTip.sy, flR);
+          fg.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * tipFlare).toFixed(2)})`);
+          fg.addColorStop(0.22, `rgba(246, 236, 204, ${(0.65 * tipFlare).toFixed(2)})`);
+          fg.addColorStop(0.55, `rgba(226, 189, 115, ${(0.22 * tipFlare).toFixed(2)})`);
+          fg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = fg;
+          ctx.beginPath();
+          ctx.arc(pTip.sx, pTip.sy, flR, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Horizontal anamorphic streak
+          const streakW = flR * 2.6;
+          const sg = ctx.createLinearGradient(pTip.sx - streakW, pTip.sy, pTip.sx + streakW, pTip.sy);
+          sg.addColorStop(0, 'rgba(255,255,255,0)');
+          sg.addColorStop(0.5, `rgba(255, 250, 232, ${(0.88 * tipFlare).toFixed(2)})`);
+          sg.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = sg;
+          ctx.fillRect(pTip.sx - streakW, pTip.sy - 2.2, streakW * 2, 4.4);
+          ctx.restore();
+        }
+      }
+
+      // Dotted Gold Spiral Orbits & Floating Bokeh Orbs wrapping the Left-Third Title (22s-26.5s!)
+      function drawTitleSpiralBeads(ctx, progress) {
+        const cx = W > 820 ? W * 0.28 : W * 0.5;
+        const cy = W > 820 ? H * 0.51 : H * 0.68;
+        const rx = Math.min(W * 0.24, 300);
+        const ry = Math.min(H * 0.16, 125);
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+
+        // 2 intertwined elliptical dotted gold bead trails
+        for (let s = 0; s < 2; s++) {
+          const dots = 44;
+          const maxDots = Math.floor(dots * clamp(progress, 0, 1));
+          for (let i = 0; i < maxDots; i++) {
+            const u = i / dots;
+            const ang = u * Math.PI * 2.2 + timeSec * (s === 0 ? 0.28 : -0.22) + s * 1.8;
+            const tilt = s === 0 ? -0.22 : 0.18;
+            const lx = Math.cos(ang) * rx * (0.72 + u * 0.38);
+            const ly = Math.sin(ang) * ry * (0.7 + u * 0.35);
+            const px = cx + lx * Math.cos(tilt) - ly * Math.sin(tilt);
+            const py = cy + lx * Math.sin(tilt) + ly * Math.cos(tilt);
+            const sz = (1.2 + Math.sin(u * Math.PI) * 2.6) * (0.7 + 0.3 * Math.sin(timeSec * 3 + i));
+            const alpha = Math.sin(u * Math.PI) * 0.72;
+            ctx.fillStyle = `rgba(246, 236, 204, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(px, py, sz, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Floating golden metallic spheres (22s-26.5s background orbs)
+        for (let b = 0; b < 14; b++) {
+          const bx = W * (0.08 + ((b * 0.19) % 0.86)) + Math.sin(timeSec * 0.45 + b * 2) * 18;
+          const by = H * (0.14 + ((b * 0.23) % 0.72)) + Math.cos(timeSec * 0.38 + b) * 14;
+          const br = 3 + (b % 4) * 2.8;
+          const og = ctx.createRadialGradient(bx - br * 0.3, by - br * 0.3, 0, bx, by, br);
+          og.addColorStop(0, 'rgba(255, 250, 232, 0.85)');
+          og.addColorStop(0.5, 'rgba(226, 189, 115, 0.45)');
+          og.addColorStop(1, 'rgba(133, 84, 46, 0)');
+          ctx.fillStyle = og;
+          ctx.beginPath();
+          ctx.arc(bx, by, br, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Main 18-Second 5-Shot 3D Cinema Opener Timeline
+      function drawEpicTimeline(ctx, t) {
+        if (t < 4.5) {
+          // SHOT 1 (0.0s - 4.5s): Mechanical Gold Iris & Countdown Aperture
+          drawMechanicalIris(ctx, t);
+        } else if (t < 7.8) {
+          // SHOT 2 (4.5s - 7.8s): Low-Angle 3D Gold Star Rising Through Blinding God-Rays!
+          const u = (t - 4.5) / 3.3;
+          const cam = {
+            x: lerp(-1.8, 0.8, easeInOutQuad(u)),
+            y: lerp(1.1, 1.9, u),
+            z: lerp(6.8, 7.6, u),
+            yaw: lerp(-0.24, 0.1, u),
+            pitch: lerp(0.14, 0.05, u),
+            cx: 0.5, cy: 0.58, fov: 0.96
+          };
+          drawIndigoGoldSky(ctx, W * 0.5, H * 0.54, 1.05, 0.25, t);
+          drawOctagonalStage(ctx, cam, 1.15);
+          draw3DStarTrophy(ctx, cam, lerp(-2.6, 0, easeOutCubic(u * 1.45)), -0.35 + u * 0.75, 0.45 + u * 0.3);
+        } else if (t < 11.2) {
+          // SHOT 3 (7.8s - 11.2s): High-Angle Orbit Over Ornate Octagonal Golden Filigree Stage!
+          const u = (t - 7.8) / 3.4;
+          const orbitAng = lerp(-0.4, 0.85, easeInOutQuad(u));
+          const camDist = lerp(7.8, 8.8, u);
+          const cam = {
+            x: Math.sin(orbitAng) * camDist,
+            y: lerp(6.4, 4.2, u),
+            z: Math.cos(orbitAng) * camDist,
+            yaw: orbitAng,
+            pitch: lerp(-0.62, -0.34, u),
+            cx: 0.5, cy: 0.48, fov: 0.92
+          };
+          drawIndigoGoldSky(ctx, W * 0.5, H * 0.42, 0.55, 0.35, t);
+          drawOctagonalStage(ctx, cam, 1.25);
+          draw3DStarTrophy(ctx, cam, 0, 0.4 + u * 0.9, 0.35);
+        } else if (t < 12.6) {
+          // SHOT 4A (11.2s - 12.6s): Dramatic Backlit Wide Silhouette + Exploding God-Rays!
+          const u = (t - 11.2) / 1.4;
+          const cam = {
+            x: lerp(0.5, -0.4, u),
+            y: 1.4,
+            z: lerp(9.2, 8.2, u),
+            yaw: lerp(0.06, -0.04, u),
+            pitch: 0.08,
+            cx: 0.5, cy: 0.62, fov: 0.96
+          };
+          drawIndigoGoldSky(ctx, W * 0.5, H * 0.56, 1.2, 0.45, t * 1.4);
+          drawOctagonalStage(ctx, cam, 1.0);
+          draw3DStarTrophy(ctx, cam, 0, 1.2 + u * 0.4, 0.55);
+        } else if (t < 14.0) {
+          // SHOT 4B (12.6s - 14.0s): Low-Angle Close-Up Star Crown Macro Flare!
+          const u = (t - 12.6) / 1.4;
+          const cam = {
+            x: lerp(-0.8, 0.35, u),
+            y: lerp(2.8, 3.6, u),
+            z: lerp(3.4, 2.8, u),
+            yaw: lerp(-0.22, 0.1, u),
+            pitch: lerp(0.24, 0.12, u),
+            cx: 0.5, cy: 0.54, fov: 1.08
+          };
+          drawIndigoGoldSky(ctx, W * 0.5, H * 0.36, 0.65, 0.55, t);
+          draw3DStarTrophy(ctx, cam, 0, -0.15 + u * 0.45, 0.6 + easeOutCubic(u) * 0.85);
+        } else {
+          // SHOT 5 (14.0s+): ICONIC RULE-OF-THIRDS HERO FINALE (Matches 21s-26.5s!)
+          const u = clamp((t - 14.0) / 3.2, 0, 1);
+          drawHeroStage(ctx, easeOutCubic(u));
+        }
+      }
+
+      // Live Rule-of-Thirds Hero Stage (used at end of Intro AND permanently behind Slide 1!)
+      function drawHeroStage(ctx, settle = 1.0) {
+        const breathe = Math.sin(timeSec * 0.55);
+        const cam = {
+          x: lerp(-1.4, -2.55, settle) + breathe * 0.18,
+          y: lerp(3.5, 2.55, settle) + Math.cos(timeSec * 0.4) * 0.08,
+          z: lerp(6.8, 8.6, settle),
+          yaw: lerp(-0.18, -0.12, settle),
+          pitch: lerp(-0.22, -0.11, settle),
+          cx: W > 820 ? lerp(0.55, 0.50, settle) : 0.5,
+          cy: W > 820 ? 0.62 : 0.46,
+          fov: 0.94
+        };
+        const rayX = W > 820 ? W * 0.69 : W * 0.5;
+        const rayY = W > 820 ? H * 0.52 : H * 0.36;
+        drawIndigoGoldSky(ctx, rayX, rayY, 0.78, 0.85, timeSec * 0.4);
+        drawOctagonalStage(ctx, cam, 1.15);
+        draw3DStarTrophy(ctx, cam, 0, Math.sin(timeSec * 0.35) * 0.24 - 0.12, 0.58 + 0.22 * Math.sin(timeSec * 2.2));
+        drawTitleSpiralBeads(ctx, settle);
+      }
+
+      return { drawEpicTimeline, drawHeroStage };
+    })();
+
     function renderMotionLoop() {
       timeSec += 0.016;
 
       // 1. Background Stage Layer
       sCtx.clearRect(0, 0, W, H);
-      if (stageMode === 'podium') drawPodiumAtmosphere(sCtx);
+      if (stageMode === 'epic_intro') {
+        introElapsedSec = (performance.now() - introStartPerf) / 1000;
+        Epic3D.drawEpicTimeline(sCtx, introElapsedSec);
+      } else if (stageMode === 'hero3d') {
+        Epic3D.drawHeroStage(sCtx, 1.0);
+      } else if (stageMode === 'podium') drawPodiumAtmosphere(sCtx);
       else if (stageMode === 'amber_dots') drawAmberDotsAtmosphere(sCtx);
       else if (stageMode === 'curtain') drawCurtainAtmosphere(sCtx);
       else drawFacetedArchitecture(sCtx);
@@ -2892,7 +3659,95 @@
         }
       }
 
-      return { startBgm, stopBgm, playWhoosh, playDrumroll, playFanfare, playDMBomb, playShutter, playCountdownTick, playCinemaBoom, playCutHit, setMuted };
+      let scoreTimers = [];
+
+      function stopIntroScore() {
+        scoreTimers.forEach(id => clearTimeout(id));
+        scoreTimers = [];
+      }
+
+      function playEpicIntroScore() {
+        stopIntroScore();
+        if (!state.bgmEnabled) return;
+        const ac = ensureCtx();
+
+        // Low dark cinema cello/contrabass drone during 0.0s-4.5s Iris Countdown
+        playTone(73.42, ac.currentTime, 4.5, 'sawtooth', 0.055, masterGain, 340); // D2
+        playTone(110.0, ac.currentTime + 0.3, 4.2, 'triangle', 0.045, masterGain, 420); // A2
+
+        // 110 BPM Driving Cinema Orchestra Ostinato (4.6s - 13.8s)
+        // Beat = 60/110 = 0.545s, 8th note = 0.272s
+        const chordProg = [
+          { bass: 73.42,  notes: [146.83, 220.00, 293.66, 349.23] }, // Dm
+          { bass: 58.27,  notes: [116.54, 174.61, 233.08, 293.66] }, // Bb
+          { bass: 87.31,  notes: [174.61, 220.00, 261.63, 349.23] }, // F
+          { bass: 65.41,  notes: [130.81, 196.00, 261.63, 329.63] }, // C
+          { bass: 98.00,  notes: [196.00, 233.08, 293.66, 392.00] }, // Gm
+          { bass: 110.00, notes: [220.00, 277.18, 329.63, 440.00] }  // A7 (climax tension!)
+        ];
+
+        const eighthMs = 272;
+        const startOffset = 4600;
+        const totalEighths = 33; // ~9 seconds (4.6s -> 13.6s)
+
+        for (let step = 0; step < totalEighths; step++) {
+          const id = setTimeout(() => {
+            if (!state.bgmEnabled || !introActive) return;
+            const now = ac.currentTime;
+            const barIdx = Math.min(chordProg.length - 1, Math.floor(step / 6));
+            const ch = chordProg[barIdx];
+            const isDownbeat = step % 6 === 0;
+            const isAccent = step % 2 === 0;
+
+            // Staccato heroic strings pulse
+            const note = ch.notes[step % ch.notes.length];
+            playTone(note, now, 0.22, 'sawtooth', isAccent ? 0.068 : 0.042, masterGain, 1550);
+            playTone(note * 2, now, 0.18, 'triangle', 0.032, masterGain, 2400);
+
+            if (isDownbeat) {
+              // Deep orchestral brass & bass swell on bar change
+              playTone(ch.bass, now, 1.45, 'sawtooth', 0.085, masterGain, 520);
+              playTone(ch.bass * 2, now, 1.35, 'triangle', 0.07, masterGain, 980);
+              // Timpani hit
+              playTone(ch.bass * 1.25, now, 0.34, 'sine', 0.24, masterGain, 320);
+            }
+          }, startOffset + step * eighthMs);
+          scoreTimers.push(id);
+        }
+
+        // Accelerating snare roll into 14.0s Hero Reveal!
+        scoreTimers.push(setTimeout(() => {
+          if (state.bgmEnabled && introActive) playDrumroll(1.25);
+        }, 12650));
+
+        // 14.0s: TRIUMPHANT HOLLYWOOD OSCARS BRASS FANFARE (D Major Heroic!)
+        scoreTimers.push(setTimeout(() => {
+          if (!state.bgmEnabled || !introActive) return;
+          const now = ac.currentTime;
+          // Massive triumphant D-Major fanfare: A4 - D5 - F#5 - A5!
+          const heroNotes = [
+            { f: 440.00, t: 0.00, d: 0.22 },
+            { f: 587.33, t: 0.18, d: 0.22 },
+            { f: 739.99, t: 0.36, d: 0.26 },
+            { f: 880.00, t: 0.58, d: 2.85 }
+          ];
+          heroNotes.forEach(n => {
+            playTone(n.f, now + n.t, n.d, 'sawtooth', 0.095, masterGain, 2100);
+            playTone(n.f * 0.5, now + n.t, n.d, 'triangle', 0.11, masterGain, 1200);
+            playTone(n.f * 1.004, now + n.t, n.d, 'sawtooth', 0.06, masterGain, 2300);
+          });
+          // Monumental Dmaj9 orchestral chord bed
+          [73.42, 146.83, 220.00, 293.66, 369.99, 440.00, 659.25].forEach((f, idx) => {
+            playTone(f, now + 0.58, 3.2, idx < 2 ? 'sine' : 'triangle', idx < 2 ? 0.14 : 0.075, masterGain, 1800);
+          });
+          // Shimmering harp glissando up D major
+          [587.33, 659.25, 739.99, 880.00, 1174.66, 1318.51, 1479.98, 1760.00].forEach((f, idx) => {
+            playTone(f, now + 0.65 + idx * 0.075, 1.2, 'sine', 0.042, masterGain, 4400);
+          });
+        }, 14000));
+      }
+
+      return { startBgm, stopBgm, playWhoosh, playDrumroll, playFanfare, playDMBomb, playShutter, playCountdownTick, playCinemaBoom, playCutHit, playEpicIntroScore, stopIntroScore, setMuted };
     })();
 
     function testBroadcastFx() {
@@ -2944,7 +3799,7 @@
 
     function getStageModeForSlide(idx) {
       return [
-        'faceted',    // 0: Opener (Pin 2)
+        'hero3d',     // 0: Opener — Live 3D Golden Star Trophy + Octagonal Stage!
         'podium',     // 1: Rookie (Pin 1 Podium + Laurel)
         'faceted',    // 2: Geumjjok (Pin 2 Two-Screen)
         'faceted',    // 3: Insta DM (Pin 2 Telemetry)
@@ -3021,15 +3876,21 @@
       let html = '';
 
       if (idx === 0) {
-        // SLIDE 1: PIN 2 + PIN 3 OPENER
+        // SLIDE 1: RULE-OF-THIRDS HERO STAGE (Seamless hold from 3D Golden Star Opener!)
+        const noAnim = state.seamlessHandoff ? 'style="animation:none;opacity:1;"' : '';
+        state.seamlessHandoff = false;
         html = `
-          <div class="opener-script mg-fade-up" style="animation-delay:0.1s;">The First Annual</div>
-          <div class="opener-main gold-foil-sweep mg-title-in">${enTitle}</div>
-          <div class="title-glint"></div>
-          <div class="opener-sub-wide mg-fade-up" style="animation-delay:0.35s;">DECEMBER 2026 &nbsp;·&nbsp; SPECIAL CEREMONY</div>
-          <div class="opener-kr mg-kr-in" style="animation-delay:0.55s;">
-            ${krTitle}<br />
-            <span style="color:var(--gold-hi);font-weight:600;">${w}</span>와 곧 만나게 될 <span style="color:var(--gold-hi);font-weight:600;">${b}</span>, 두 분을 모시고 개막합니다
+          <div class="hero3d-scene">
+            <div class="hero3d-title-col" ${noAnim}>
+              <div class="hero3d-sub-line">2026 ceremony</div>
+              <div class="hero3d-main gold-foil-sweep">${enTitle}</div>
+              <div class="hero3d-underline"></div>
+              <div class="hero3d-kr">
+                ${krTitle}<br />
+                <span style="color:#f6eccc;font-weight:700;">${w}</span>와 곧 만나게 될 <span style="color:#f6eccc;font-weight:700;">${b}</span>,<br />
+                두 분을 모시고 지금 개막합니다
+              </div>
+            </div>
           </div>
         `;
       } else if (idx === 1) {
@@ -3377,8 +4238,8 @@
     }
 
     /* ============================================================
-       6. PRE-SHOW COUNTDOWN & OPENING MOTION GRAPHICS SEQUENCE
-          (핑계고 스타일 카운트다운 + 방송국 화려한 오프닝 릴)
+       6. EPIC 3D GOLDEN STAR OPENER + MECHANICAL IRIS COUNTDOWN
+          (YouTube o5NzlRqs4zA 5-Shot 3D Cinema Sequence + 110 BPM Score)
     ============================================================ */
     let introTimers = [];
     let introTickInterval = null;
@@ -3388,6 +4249,7 @@
       introTimers.forEach(id => clearTimeout(id));
       introTimers = [];
       if (introTickInterval) { clearInterval(introTickInterval); introTickInterval = null; }
+      Sound.stopIntroScore();
     }
 
     function scheduleIntro(fn, ms) {
@@ -3395,116 +4257,35 @@
       introTimers.push(id);
     }
 
-    function renderCountdownNumber(n) {
-      const cues = {
-        5: ['STAND BY · ON AIR', '잠시 후 2026 우리 가족 연말 시상식이 시작됩니다'],
-        4: ['LIGHTS & CAMERAS', '무대 조명 및 스포트라이트 가동'],
-        3: ['VIP AUDIENCE READY', `${escapeHtml(state.config.wifeName)} & ${escapeHtml(state.config.babyName)} 착석 확인`],
-        2: ['SOUND & FANFARE', '시상식 오프닝 팡파르 대기'],
-        1: ['SHOWTIME', '지금 바로 개막합니다']
-      };
-      const [enCue, krCue] = cues[n] || ['LIVE', ''];
+    function renderIrisCountdownNumber(n) {
       const mount = document.getElementById('introMount');
       mount.innerHTML = `
         <div class="cd-stage">
-          <div class="cd-ring-wrap">
-            <div class="cd-shockwave"></div>
-            <svg class="cd-radar-svg" viewBox="0 0 400 400" fill="none">
-              <defs>
-                <linearGradient id="cdArc" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#FFF9E0" stop-opacity="0.95"/>
-                  <stop offset="45%" stop-color="#D6AA52" stop-opacity="0.55"/>
-                  <stop offset="100%" stop-color="#D6AA52" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <circle cx="200" cy="200" r="184" stroke="rgba(214,170,82,0.28)" stroke-width="1"/>
-              <circle cx="200" cy="200" r="154" stroke="rgba(247,227,156,0.45)" stroke-width="1.2" stroke-dasharray="4 8"/>
-              <circle cx="200" cy="200" r="122" stroke="rgba(214,170,82,0.22)" stroke-width="1"/>
-              <line x1="200" y1="6" x2="200" y2="394" stroke="rgba(214,170,82,0.16)" stroke-width="1"/>
-              <line x1="6" y1="200" x2="394" y2="200" stroke="rgba(214,170,82,0.16)" stroke-width="1"/>
-              <path class="cd-sweep" d="M200 200 L200 16 A184 184 0 0 1 384 200 Z" fill="url(#cdArc)" opacity="0.32"/>
-              <circle class="cd-sweep" cx="200" cy="200" r="184" stroke="url(#cdArc)" stroke-width="3" stroke-dasharray="190 980" stroke-linecap="round"/>
-            </svg>
-            <div class="cd-num gold-foil-sweep">${n}</div>
-          </div>
-          <div class="cd-cue">${enCue}</div>
-          <div class="cd-sub-kr">${krCue}</div>
+          <div class="cd-num gold-foil-sweep" style="font-size:clamp(120px,24vmin,230px);text-shadow:0 12px 44px rgba(0,0,0,0.85);">${n}</div>
         </div>
       `;
     }
 
-    function renderOpeningCut(cutName) {
+    function renderHeroRevealOverlay() {
       const mount = document.getElementById('introMount');
       const w = escapeHtml(state.config.wifeName);
       const b = escapeHtml(state.config.babyName);
+      const krTitle = escapeHtml(state.config.title);
       const enTitle = escapeHtml(state.config.subtitle);
-      const allPhotos = getAllUploadedPhotos();
-
-      if (cutName === 'year') {
-        stageMode = 'faceted';
-        mount.innerHTML = `
-          <div class="mg-cut">
-            <div class="laser-bar top"></div>
-            <div class="laser-bar bot"></div>
-            <div class="opener-sub-wide mg-fade-up" style="margin-bottom:8px;">ONE UNFORGETTABLE YEAR</div>
-            <div class="mg-year-giant gold-foil-sweep">2026</div>
-            <div class="opener-kr mg-kr-in" style="animation-delay:0.25s;margin-top:10px;">
-              올 한 해, 가장 찬란하게 빛난 우리 가족의 기록
+      mount.innerHTML = `
+        <div class="hero3d-scene" style="padding:58px 46px 76px;padding-left:clamp(46px,8vw,118px);">
+          <div class="hero3d-title-col">
+            <div class="hero3d-sub-line">2026 ceremony</div>
+            <div class="hero3d-main gold-foil-sweep">${enTitle}</div>
+            <div class="hero3d-underline"></div>
+            <div class="hero3d-kr">
+              ${krTitle}<br />
+              <span style="color:#f6eccc;font-weight:700;">${w}</span>와 곧 만나게 될 <span style="color:#f6eccc;font-weight:700;">${b}</span>,<br />
+              두 분을 모시고 지금 개막합니다
             </div>
           </div>
-        `;
-      } else if (cutName.startsWith('montage_')) {
-        const idx = Number(cutName.split('_')[1]);
-        stageMode = idx % 2 === 0 ? 'amber_dots' : 'faceted';
-        const items = [
-          { no: 'CATEGORY 01', kr: '올해의 신인상', en: `ROOKIE MOM & ${b}`, photoKey: 'rookie_1' },
-          { no: 'CATEGORY 02', kr: '올해의 금쪽이상', en: 'TWO FACES · SPECIAL CHARACTER', photoKey: 'geumjjok_1' },
-          { no: 'CATEGORY 03', kr: '인스타 DM 폭탄상', en: 'UNREAD 99+ · DIGITAL IMPACT', photoKey: 'dm_1' },
-          { no: 'CATEGORY 04', kr: '올해의 포토제닉상', en: 'BEST FRAME OF 2026', photoKey: 'photo_1' }
-        ];
-        const item = items[idx] || items[0];
-        const photoSrc = state.photos[item.photoKey] || (allPhotos[idx]?.src) || null;
-        mount.innerHTML = `
-          <div class="montage-wrap">
-            ${photoSrc ? `<img class="montage-bg-photo" src="${photoSrc}" alt="" />` : ''}
-            <div class="montage-slash"></div>
-            <div class="montage-card">
-              <div class="montage-diamond">
-                ${photoSrc
-                  ? `<img src="${photoSrc}" alt="" />`
-                  : `<div style="width:148%;height:148%;margin:-24%;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;">${svgTrophy(64)}</div>`
-                }
-              </div>
-              <div class="montage-meta">
-                <div class="montage-num">${item.no}</div>
-                <div class="montage-title gold-foil-sweep">${item.kr}</div>
-                <div class="montage-en">${item.en}</div>
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (cutName === 'heroes') {
-        stageMode = 'podium';
-        mount.innerHTML = `
-          <div class="mg-cut">
-            <div class="opener-script mg-fade-up">Starring Tonight</div>
-            <div style="font-family:var(--font-serif-kr);font-size:clamp(30px,5.2vw,66px);font-weight:900;margin-top:8px;" class="gold-foil-sweep mg-kr-in">
-              ${w} &nbsp;&amp;&nbsp; ${b}
-            </div>
-            <div class="title-glint"></div>
-            <div class="opener-sub-wide mg-fade-up" style="animation-delay:0.2s;">AND THE GRAND PRIZE AWAITS</div>
-          </div>
-        `;
-      } else if (cutName === 'crest') {
-        stageMode = 'curtain';
-        mount.innerHTML = `
-          <div class="mg-cut">
-            <div class="opener-sub-wide mg-fade-up" style="margin-bottom:10px;">THE FIRST ANNUAL</div>
-            <div class="opener-main gold-foil-sweep mg-title-in">${enTitle}</div>
-            <div class="title-glint"></div>
-          </div>
-        `;
-      }
+        </div>
+      `;
     }
 
     function runIntroSequence() {
@@ -3515,73 +4296,83 @@
       const showEl = document.getElementById('showView');
       const overlay = document.getElementById('introOverlay');
       const tcEl = document.getElementById('introTimecode');
+      const mount = document.getElementById('introMount');
+
       showEl.classList.add('intro-running');
       overlay.classList.add('active');
-      stageMode = 'faceted';
+      overlay.style.background = 'transparent';
+      mount.innerHTML = '';
 
-      // Live broadcast timecode ticker (5.00s countdown -> elapsed)
-      const startMs = performance.now();
+      introStartPerf = performance.now();
+      introElapsedSec = 0;
+      stageMode = 'epic_intro';
+
+      // Start synchronized 18s 110 BPM Hollywood Cinema Orchestra Score!
+      Sound.playEpicIntroScore();
+
+      // Live broadcast timecode ticker
       introTickInterval = setInterval(() => {
-        const elapsed = (performance.now() - startMs) / 1000;
-        if (elapsed < 5.0) {
-          const rem = Math.max(0, 5.0 - elapsed);
+        const el = (performance.now() - introStartPerf) / 1000;
+        if (el < 4.5) {
+          const rem = Math.max(0, 4.5 - el);
           const sec = Math.floor(rem);
           const fr = Math.floor((rem - sec) * 30);
           tcEl.textContent = `T-00:00:0${sec}:${String(fr).padStart(2, '0')}`;
         } else {
-          const onAir = elapsed - 5.0;
+          const onAir = el - 4.5;
           const sec = Math.floor(onAir);
           const fr = Math.floor((onAir - sec) * 30);
           tcEl.textContent = `ON AIR · 00:00:${String(sec).padStart(2, '0')}:${String(fr).padStart(2, '0')}`;
         }
       }, 33);
 
-      // 1) 5-4-3-2-1 Broadcast Countdown (0.0s ~ 5.0s)
+      // 0.0s - 4.5s: 5-4-3-2-1 Mechanical Iris Countdown (0.9s punchy pacing!)
       [5, 4, 3, 2, 1].forEach((num, i) => {
         scheduleIntro(() => {
-          renderCountdownNumber(num);
+          renderIrisCountdownNumber(num);
           Sound.playCountdownTick(num);
-          if (num <= 2) spawnGoldComets(1);
-        }, i * 1000);
+        }, i * 900);
       });
 
-      // 2) 5.0s — BOOM! Optical Whiteout + Year 2026 Kinetic Title
+      // 4.5s: APERTURE BLASTS OPEN -> 3D Golden Star Trophy Rises through God-Rays!
       scheduleIntro(() => {
+        mount.innerHTML = '';
         fireOpticalWipe();
-        spawnGoldComets(3);
         Sound.playCinemaBoom();
-        renderOpeningCut('year');
-      }, 5000);
+        spawnGoldComets(2);
+      }, 4500);
 
-      // 3) 6.6s ~ 9.6s — 4 Rapid Motion Graphics Category Montage Cuts (0.75s each!)
-      [0, 1, 2, 3].forEach((cutIdx) => {
-        scheduleIntro(() => {
-          renderOpeningCut(`montage_${cutIdx}`);
-          Sound.playCutHit(cutIdx);
-          spawnGoldComets(1);
-        }, 6650 + cutIdx * 780);
-      });
+      // 7.8s: CUT -> High-Angle Orbit over Ornate Octagonal Golden Filigree Stage!
+      scheduleIntro(() => {
+        Sound.playCutHit(1);
+        spawnGoldComets(2);
+      }, 7800);
 
-      // 4) 9.8s — Starring Tonight: 사랑하는 유미 & 새싹이
+      // 11.2s: CUT -> Dramatic Backlit Wide Silhouette!
+      scheduleIntro(() => {
+        Sound.playCutHit(2);
+      }, 11200);
+
+      // 12.6s: CUT -> Low-Angle Star Crown Close-Up Macro Glint!
+      scheduleIntro(() => {
+        Sound.playCutHit(3);
+        spawnGoldComets(2);
+      }, 12600);
+
+      // 14.0s: HERO REVEAL -> Rule-of-Thirds Monumental Title + Spiral Gold Beads + Oscars Fanfare!
       scheduleIntro(() => {
         fireOpticalWipe();
-        spawnGoldComets(2);
-        Sound.playCutHit(4);
-        renderOpeningCut('heroes');
-      }, 9800);
-
-      // 5) 11.4s — Final Title Crest + Grand Fanfare + Gold Foil Explosion -> Slide 1!
-      scheduleIntro(() => {
-        renderOpeningCut('crest');
-        Sound.playFanfare();
         spawnGoldComets(3);
-        spawnGoldFoil(110);
-      }, 11400);
+        spawnGoldFoil(130);
+        setTimeout(() => {
+          if (introActive) renderHeroRevealOverlay();
+        }, 200);
+      }, 14000);
 
-      // 6) 12.9s — Seamless Optical Wipe into Slide 1 Ceremony Stage
+      // 18.2s: Seamless zero-cut handoff into Live Slide 1 (same 3D Hero Stage stays alive!)
       scheduleIntro(() => {
         finishIntroEarly(true);
-      }, 12900);
+      }, 18200);
     }
 
     function finishIntroEarly(fromEnd = false) {
@@ -3589,21 +4380,30 @@
       clearIntroTimers();
       introActive = false;
       const overlay = document.getElementById('introOverlay');
-      fireOpticalWipe();
       if (!fromEnd) {
+        fireOpticalWipe();
         Sound.playWhoosh();
-        setTimeout(() => Sound.playFanfare(), 180);
+        setTimeout(() => Sound.playFanfare(), 160);
         spawnGoldComets(2);
-        spawnGoldFoil(75);
-      }
-      setTimeout(() => {
+        spawnGoldFoil(80);
+        setTimeout(() => {
+          overlay.classList.remove('active');
+          document.getElementById('showView').classList.remove('intro-running');
+          state.slideIndex = 0;
+          state.revealed = {};
+          renderSlide();
+          Sound.startBgm('lobby');
+        }, 220);
+      } else {
+        // Seamless ZERO-CUT handoff from 3D Intro Hero Finale into Live Slide 1!
         overlay.classList.remove('active');
         document.getElementById('showView').classList.remove('intro-running');
         state.slideIndex = 0;
         state.revealed = {};
+        state.seamlessHandoff = true;
         renderSlide();
         Sound.startBgm('lobby');
-      }, 220);
+      }
     }
 
     function replayIntroSequence() {
