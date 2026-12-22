@@ -3952,23 +3952,31 @@
       const mount = document.getElementById('introMount');
       mount.innerHTML = `
         <div class="cd-stage">
-          <div id="cdNumEl" class="gold-foil-sweep" style="font-family:var(--font-display);font-weight:900;line-height:1;font-size:clamp(124px,24vmin,236px);text-shadow:0 16px 52px rgba(0,0,0,0.92);">${n}</div>
+          <div id="cdNumEl" style="
+            font-family: var(--font-display);
+            font-weight: 900;
+            line-height: 1;
+            font-size: clamp(134px, 26vmin, 250px);
+            color: #120b05;
+            -webkit-text-stroke: 2.5px #f5d87e;
+            filter: drop-shadow(0 0 14px rgba(255, 248, 224, 0.95)) drop-shadow(0 12px 28px rgba(0, 0, 0, 0.85));
+          ">${n}</div>
         </div>
       `;
       if (window.gsap) {
         const el = document.getElementById('cdNumEl');
         gsap.fromTo(el,
-          { opacity: 0, scale: 2.15, filter: 'blur(18px)' },
-          { opacity: 1, scale: 1.0, filter: 'blur(0px)', duration: 0.34, ease: 'expo.out' }
+          { opacity: 0, scale: 2.05, filter: 'blur(14px) drop-shadow(0 0 14px rgba(255,248,224,0.95)) drop-shadow(0 12px 28px rgba(0,0,0,0.85))' },
+          { opacity: 1, scale: 1.0, filter: 'blur(0px) drop-shadow(0 0 14px rgba(255,248,224,0.95)) drop-shadow(0 12px 28px rgba(0,0,0,0.85))', duration: 0.30, ease: 'expo.out' }
         );
-        gsap.to(el, { opacity: 0, scale: 0.84, filter: 'blur(6px)', delay: 0.56, duration: 0.30, ease: 'power2.in' });
+        gsap.to(el, { opacity: 0, scale: 0.86, filter: 'blur(6px) drop-shadow(0 0 10px rgba(255,248,224,0.5))', delay: 0.60, duration: 0.26, ease: 'power2.in' });
 
-        // Beat-synced volumetric bloom pulse right out of the mechanical iris center!
+        // Subtle beat-synced volumetric bloom pulse (kept controlled so countdown stays razor-sharp!)
         const bloom = document.getElementById('irisBloom');
-        const intensity = 0.28 + (5 - n) * 0.14;
+        const intensity = 0.14 + (5 - n) * 0.08;
         gsap.fromTo(bloom,
-          { opacity: intensity + 0.25, scale: 0.36 + (5 - n) * 0.12 },
-          { opacity: intensity, scale: 0.28 + (5 - n) * 0.10, duration: 0.65, ease: 'power3.out' }
+          { opacity: intensity + 0.14, scale: 0.28 + (5 - n) * 0.08 },
+          { opacity: intensity, scale: 0.24 + (5 - n) * 0.06, duration: 0.6, ease: 'power3.out' }
         );
       }
       WebGLFX.surge(0.28);
